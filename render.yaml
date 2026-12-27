@@ -1,5 +1,10 @@
-# Render Blueprint: one free web service built from docker/render.Dockerfile.
-# The database is not created here, because a free workspace may have only one free Postgres database.
+# Render Blueprint: a free Postgres database and one free web service built from docker/render.Dockerfile.
+databases:
+  - name: vitv-db
+    plan: free
+    databaseName: vitv_db
+    user: vitv
+
 services:
   - type: web
     name: vacuum-in-the-void
@@ -10,9 +15,11 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: vitv-db
+          property: connectionString
       - key: DB_SSL
-        value: "true"
+        value: "false"   # the internal address of the database needs no SSL
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN
