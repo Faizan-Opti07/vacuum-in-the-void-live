@@ -1,0 +1,113 @@
+/* Ice theme: frost corners (Req 11.4) and glass shimmer (Req 11.5). */
+.ff-frost-corners {
+  display: none;
+}
+:root[data-theme='ice'] .ff-frost-corners {
+  display: block;
+}
+.ff-frost-corner {
+  position: absolute;
+  width: min(34vw, 420px);
+  aspect-ratio: 1;
+  background: url('./assets/frost.svg') no-repeat center / contain;
+  opacity: 0.55;
+  filter: drop-shadow(0 0 6px var(--ff-fx-3));
+  animation: ff-frost-grow 4s var(--ff-ease-out) both;
+}
+/* Each corner rotates the same crystal pattern about its own corner. */
+.ff-frost-corner--tl {
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.ff-frost-corner--tr {
+  top: 0;
+  right: 0;
+  transform-origin: 100% 0;
+  rotate: 90deg;
+}
+.ff-frost-corner--br {
+  bottom: 0;
+  right: 0;
+  transform-origin: 100% 100%;
+  rotate: 180deg;
+}
+.ff-frost-corner--bl {
+  bottom: 0;
+  left: 0;
+  transform-origin: 0 100%;
+  rotate: 270deg;
+}
+@keyframes ff-frost-grow {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
+:root[data-theme='ice'] .ff-glass {
+  position: relative;
+  overflow: hidden;
+}
+:root[data-theme='ice'] .ff-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    color-mix(in srgb, var(--ff-fx-2) 22%, transparent) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  animation: ff-glass-shimmer 8s var(--ff-ease-in-out) infinite;
+}
+@keyframes ff-glass-shimmer {
+  0%,
+  70% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-frost-corner {
+    animation: none;
+  }
+  :root[data-theme='ice'] .ff-glass::after {
+    animation: none;
+    display: none;
+  }
+}
+:root[data-effects='off'] .ff-frost-corner {
+  animation: none;
+}
+:root[data-effects='off'][data-theme='ice'] .ff-glass::after {
+  animation: none;
+  display: none;
+}
+
+/* Snow backdrop: cool blue-white glow over deep ice blue, with a frosty vignette on the edges. */
+.ff-effects[data-fx-theme='ice'] {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(224, 247, 255, 0.55), rgba(224, 247, 255, 0) 70%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(186, 230, 253, 0.3), rgba(186, 230, 253, 0) 70%),
+    linear-gradient(180deg, #2b6a9c 0%, #1a4a74 40%, #0d2e4d 100%);
+}
+.ff-effects[data-fx-theme='ice']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255, 255, 255, 0) 55%, rgba(224, 247, 255, 0.28) 100%);
+  box-shadow:
+    inset 0 0 90px 10px rgba(224, 247, 255, 0.35),
+    inset 0 0 220px 30px rgba(186, 230, 253, 0.16);
+}
+.ff-effects[data-fx-theme='ice'][data-fallback] {
+  background: var(--ff-static-bg);
+}

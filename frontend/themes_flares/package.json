@@ -1,0 +1,28 @@
+{
+  "name": "themes-flares",
+  "version": "1.0.0",
+  "description": "Reusable theme system for React: Solar Flare, Black Hole, Ice, Aurora and Light themes with canvas background effects, theme-switch transitions and interaction effects.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles/themes.css": "./styles/themes.css",
+    "./theme-boot.js": "./theme-boot.js"
+  },
+  "files": [
+    "index.js",
+    "theme-boot.js",
+    "theme",
+    "store",
+    "effects",
+    "lib",
+    "styles",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "license": "UNLICENSED"
+}

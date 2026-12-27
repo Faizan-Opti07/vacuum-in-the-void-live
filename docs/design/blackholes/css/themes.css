@@ -1,0 +1,27 @@
+/* ==========================================================================
+   COSMIC THEME COLOURS (accent palette only)
+   The black holes read --void-accent, --accent-soft and --accent-glow.
+   Switch themes by setting data-theme="<id>" on <body> (see js/themes.js).
+   ========================================================================== */
+
+/* Default: grey / violet */
+body {
+  --void-accent: #a855f7;
+  --void-accent-secondary: #fbbf24;
+}
+
+/* Derived values must be declared on the same element as the base values */
+body {
+  --accent-soft: var(--void-accent-secondary);
+  --accent-glow: color-mix(in srgb, var(--void-accent) 55%, transparent);
+}
+
+body[data-theme="crimson"]  { --void-accent: #f43f5e; --void-accent-secondary: #fb7185; }
+body[data-theme="lavender"] { --void-accent: #c084fc; --void-accent-secondary: #e879f9; }
+body[data-theme="white"]    { --void-accent: #0284c7; --void-accent-secondary: #f59e0b; }
+body[data-theme="orange"]   { --void-accent: #f97316; --void-accent-secondary: #fbbf24; }
+body[data-theme="green"]    { --void-accent: #10b981; --void-accent-secondary: #34d399; }
+body[data-theme="aqua"]     { --void-accent: #06b6d4; --void-accent-secondary: #38bdf8; }
+body[data-theme="gold"]     { --void-accent: #fbbf24; --void-accent-secondary: #f59e0b; }
+body[data-theme="sapphire"] { --void-accent: #3b82f6; --void-accent-secondary: #60a5fa; }
+body[data-theme="cyber"]    { --void-accent: #ec4899; --void-accent-secondary: #06b6d4; }

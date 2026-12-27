@@ -1,0 +1,128 @@
+/*
+ * Lab cards. --px and --py say where the mouse is (-1 to 1, see LabsPage.tsx). The card tilts
+ * towards it, a light follows it and the three layers of the picture slide apart.
+ */
+.lab-card {
+  --lift: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transform: perspective(900px) translateY(calc(var(--lift) * -6px)) rotateX(calc(var(--py, 0) * -6deg)) rotateY(calc(var(--px, 0) * 8deg));
+  transition: transform .18s ease-out, border-color .25s ease, box-shadow .25s ease;
+}
+.lab-tone-lime { --tone: var(--accent); }
+.lab-tone-cyan { --tone: var(--cyan); }
+.lab-tone-violet { --tone: var(--violet); }
+.lab-tone-orange { --tone: var(--orange); }
+.lab-tone-red { --tone: var(--red); }
+.lab-tone-green { --tone: var(--green); }
+.lab-card:hover, .lab-card:focus-visible {
+  --lift: 1;
+  z-index: 2;
+  border-color: var(--tone);
+  box-shadow: 0 22px 44px -18px color-mix(in srgb, var(--tone) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+/* The light under the mouse, and one quick gleam when the mouse arrives */
+.lab-card::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle 190px at calc(50% + var(--px, 0) * 50%) calc(50% + var(--py, 0) * 50%), color-mix(in srgb, var(--tone) 26%, transparent), transparent); transition: opacity .25s ease; }
+.lab-card:hover::after { opacity: 1; }
+.lab-visual::after { content: ''; position: absolute; inset: -20% auto -20% -45%; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-18deg); opacity: 0; }
+.lab-card:hover .lab-visual::after { animation: card-gleam .75s ease-out; }
+@keyframes card-gleam { from { left: -45%; opacity: 1; } to { left: 120%; opacity: 1; } }
+
+.lab-visual { position: relative; aspect-ratio: 32 / 15; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--tone) 46%, #0b0e19), #0b0e19 74%); }
+.lab-art { display: block; width: 100%; height: 100%; scale: 1.06; }
+.lab-art > g { transition: transform .25s ease-out; }
+.lab-art .art-back { transform: translate(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 3px)); }
+.lab-art .art-mid { transform: translate(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px)); }
+.lab-art .art-front { transform: translate(calc(var(--px, 0) * -11px), calc(var(--py, 0) * -8px)); }
+
+/* Paint */
+.lab-art .t1 { fill: color-mix(in srgb, var(--tone) 20%, #0d111d); }
+.lab-art .t2 { fill: color-mix(in srgb, var(--tone) 36%, #141a2a); }
+.lab-art .t3 { fill: color-mix(in srgb, var(--tone) 64%, #1c2338); }
+.lab-art .t4 { fill: var(--tone); }
+.lab-art .w { fill: #f1f4ff; }
+.lab-art .k { fill: #090c15; }
+.lab-art .r { fill: #ff6572; }
+.lab-art .g { fill: #54d68b; }
+.lab-art .y { fill: #ffc857; }
+.lab-art .soft { fill: color-mix(in srgb, var(--tone) 26%, #66708c); }
+.lab-art .edge { stroke: color-mix(in srgb, var(--tone) 78%, #fff); stroke-width: 1.3; stroke-linejoin: round; }
+.lab-art .faint { opacity: .5; }
+.lab-art .glass { fill: color-mix(in srgb, var(--tone) 24%, rgba(9, 12, 21, .82)); }
+.lab-art .line, .lab-art .ink, .lab-art .hook, .lab-art .handle { fill: none; stroke: color-mix(in srgb, var(--tone) 82%, #fff); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lab-art .line.thick, .lab-art .line.thick path { stroke-width: 3; }
+.lab-art g.line path { stroke-width: 2.6; }
+.lab-art .line.good { stroke: #54d68b; stroke-width: 2.2; }
+.lab-art .line.bad { stroke: #ff6572; stroke-width: 3; }
+.lab-art .ink { stroke: #0c101b; stroke-width: 1.8; }
+.lab-art .ink.thick { stroke-width: 3.4; }
+.lab-art .ink.light { stroke: #fff; }
+.lab-art .hook { stroke: #dfe5f5; stroke-width: 4; }
+.lab-art .handle { stroke: #ffc857; stroke-width: 7; }
+.lab-art text { fill: #f1f4ff; font: 700 12px 'Space Mono', monospace; }
+.lab-art .faint text { font-size: 11px; fill: color-mix(in srgb, var(--tone) 70%, #fff); }
+.lab-art .ring { font-size: 10px; text-anchor: middle; }
+.lab-art .diff { font-size: 9px; }
+.lab-art .bad-text { fill: #ff6572; }
+.lab-art .good-text { fill: #54d68b; }
+
+/* Motion: ready but paused, so a page full of cards stays calm */
+.lab-art :is(.float, .spin, .blink, .dash, .sway, .pulse, .slide, .scan) { animation: 2.4s ease-in-out infinite paused; transform-box: fill-box; transform-origin: center; }
+:is(.lab-card, .recommendation):is(:hover, :focus-visible) .lab-art :is(.float, .spin, .blink, .dash, .sway, .pulse, .slide, .scan) { animation-play-state: running; }
+.lab-art .float { animation-name: art-float; }
+.lab-art .spin { animation-name: art-spin; animation-duration: 5s; animation-timing-function: linear; }
+.lab-art .spin.slow { animation-duration: 14s; }
+.lab-art .spin.reverse { animation-direction: reverse; }
+.lab-art .blink { animation-name: art-blink; animation-duration: 1.1s; }
+.lab-art .dash { stroke-dasharray: 7 6; animation-name: art-dash; animation-duration: .9s; animation-timing-function: linear; }
+.lab-art .sway { animation-name: art-sway; }
+.lab-art .sway.from-top { transform-origin: 50% -60px; }
+.lab-art .pulse { animation-name: art-pulse; animation-duration: 1.2s; }
+.lab-art .slide { animation-name: art-slide; animation-duration: 1.5s; }
+.lab-art .scan { animation-name: art-scan; animation-duration: 1.8s; }
+.lab-art .split path { transition: translate .35s cubic-bezier(.2, 1.6, .4, 1); }
+.lab-card:is(:hover, :focus-visible) .split path:nth-child(1) { translate: 5px -5px; }
+.lab-card:is(:hover, :focus-visible) .split path:nth-child(2) { translate: 5px 5px; }
+.lab-card:is(:hover, :focus-visible) .split path:nth-child(3) { translate: -3px 6px; }
+.lab-card:is(:hover, :focus-visible) .split path:nth-child(4) { translate: -6px -2px; }
+@keyframes art-float { 50% { transform: translateY(-6px); } }
+@keyframes art-spin { to { transform: rotate(360deg); } }
+@keyframes art-blink { 50% { opacity: .2; } }
+@keyframes art-dash { to { stroke-dashoffset: -26; } }
+@keyframes art-sway { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes art-pulse { 50% { transform: scale(1.18); } }
+@keyframes art-slide { 50% { transform: translateX(18px); } }
+@keyframes art-scan { 0%, 100% { transform: translateY(-26px); } 50% { transform: translateY(26px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-card, .lab-art > g { transform: none !important; }
+}
+
+/* Text of a card */
+.lab-card-body { display: flex; flex: 1; flex-direction: column; padding: 16px 18px 17px; }
+.lab-card-tags { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+.lab-card h3 { margin: 10px 0 4px; font-size: 17px; line-height: 1.3; }
+.lab-card p { flex: 1; margin: 0 0 14px; color: var(--text-soft); font-size: 13.5px; line-height: 1.5; }
+.lab-card-foot { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; min-height: 34px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.lab-card-foot .lab-progress { display: flex; flex: 0 1 130px; align-items: center; gap: 9px; color: var(--text-soft); }
+.lab-progress .progress { flex: 1; }
+.lab-start { display: flex; align-items: center; gap: 3px; color: var(--accent); font-weight: 700; }
+.lab-start.lab-done { color: var(--green-ink); }
+
+/* The wide card at the top of a group: a photo beside the text */
+.lab-card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.lab-photo { position: relative; min-height: 250px; overflow: hidden; }
+.lab-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05) translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -5px)); transition: transform .3s ease-out; }
+.lab-card-wide .lab-card-body { padding: 24px 26px 20px; }
+.lab-card-wide h3 { font-size: 23px; letter-spacing: -.3px; }
+.lab-card-wide p { flex: none; font-size: 15px; }
+.lab-card-wide ul { flex: 1; display: grid; align-content: start; gap: 6px; margin: 0 0 16px; padding-left: 18px; color: var(--text-soft); font-size: 13.5px; }
+.lab-live { display: inline-flex; align-items: center; gap: 6px; color: var(--green-ink); }
+.lab-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+@media (max-width: 760px) {
+  .lab-card-wide { grid-template-columns: minmax(0, 1fr); }
+  .lab-photo { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) { .lab-photo img { transform: none; } }

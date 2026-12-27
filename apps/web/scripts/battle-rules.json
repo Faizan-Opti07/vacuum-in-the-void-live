@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "CommonJS",
+    "types": [],
+    "rootDir": "../src/features/battle",
+    "outDir": "../../../backend/server/services/battle"
+  },
+  "include": [],
+  "files": ["../src/features/battle/rules.ts", "../src/features/battle/duel.ts"]
+}

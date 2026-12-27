@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vacuum in the Void · Case 001</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.case { height: 64px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 20px; gap: 18px; }
+.case .id { font: 600 12px var(--mono); color: var(--red); border: 1px solid #5e2a2e; background: var(--red-dim); padding: 3px 8px; border-radius: 4px; }
+.case h1 { font-size: 17px; font-weight: 600; }
+.case .s { font-size: 12.5px; color: var(--text-3); }
+.steps { margin-left: auto; display: flex; align-items: center; gap: 0; font-size: 12.5px; }
+.steps span { display: flex; align-items: center; gap: 7px; color: var(--text-3); padding: 0 12px; }
+.steps span + span { border-left: 1px solid var(--line); }
+.steps b { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; font: 600 10px var(--mono); }
+.steps .d { color: var(--text-2); } .steps .d b { background: var(--green); border-color: var(--green); color: #0e1217; }
+.steps .c { color: var(--text); } .steps .c b { border-color: var(--amber); color: var(--amber); }
+.timer { font: 600 14px var(--mono); color: var(--amber); padding-left: 16px; border-left: 1px solid var(--line); }
+.timer small { display: block; font: 500 10px var(--mono); color: var(--text-3); letter-spacing: .6px; }
+
+.wrap { display: grid; grid-template-columns: 290px 1fr 340px; height: calc(900px - 52px - 64px); }
+
+.alerts { border-right: 1px solid var(--line); overflow: hidden; }
+.ph { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.ph span { font: 400 11.5px var(--mono); color: var(--text-3); }
+.al { padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; position: relative; }
+.al.on { background: var(--panel); box-shadow: inset 2px 0 0 var(--amber); }
+.al .r1 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.al .t { font: 11.5px var(--mono); color: var(--text-3); }
+.al .ti { color: var(--text); font-weight: 500; }
+.al .m { font: 11.5px var(--mono); color: var(--text-3); margin-top: 3px; }
+.sev { font: 600 10.5px var(--mono); padding: 1px 6px; border-radius: 3px; letter-spacing: .4px; }
+.sev.c { background: var(--red); color: #1a0b0c; } .sev.h { background: #4a2a12; color: #ff9a4d; } .sev.m { background: var(--blue-dim); color: var(--blue); } .sev.l { background: var(--panel-2); color: var(--text-3); }
+.al .pin { position: absolute; right: 14px; bottom: 11px; font: 11px var(--mono); color: var(--amber); }
+
+.center { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; overflow: hidden; }
+.query { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.query .q { flex: 1; height: 34px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); display: flex; align-items: center; padding: 0 12px; font: 12.5px var(--mono); color: var(--text-2); gap: 10px; }
+.query .q .k { color: var(--blue); } .query .q .v { color: var(--amber); } .query .q .op { color: var(--text-3); }
+.query .sel { height: 34px; border: 1px solid var(--line-2); border-radius: 6px; padding: 0 10px; display: flex; align-items: center; font: 12px var(--mono); color: var(--text-2); }
+.hist { padding: 12px 16px 8px; border-bottom: 1px solid var(--line); }
+.hist .hh { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); margin-bottom: 8px; }
+.hist .hh b { color: var(--text); font-weight: 600; font-family: var(--mono); }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 70px; }
+.bars i { flex: 1; background: #2a3442; border-radius: 1px 1px 0 0; }
+.bars i.hl { background: var(--amber); }
+.bars i.cr { background: var(--red); }
+.axis { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: var(--text-3); margin-top: 5px; }
+
+.tbl { overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font: 12px var(--mono); }
+th { text-align: left; font-weight: 500; color: var(--text-3); padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--bg-2); position: sticky; top: 0; }
+td { padding: 7px 10px; border-bottom: 1px solid #1a2029; color: var(--text-2); white-space: nowrap; }
+td.msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; color: var(--text); }
+tr.bad td { background: rgba(242,84,91,.06); }
+tr.bad td.msg { color: #ff8f94; }
+tr.sel td { background: rgba(245,184,61,.08); }
+tr.sel td:first-child { box-shadow: inset 2px 0 0 var(--amber); }
+.src { color: var(--blue); }
+.pinbtn { color: var(--text-3); }
+tr.pinned .pinbtn { color: var(--amber); }
+
+.notes { border-left: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; background: var(--bg-2); }
+.nb { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.nb h6 { font: 600 10.5px var(--mono); letter-spacing: .8px; color: var(--text-3); margin-bottom: 10px; display: flex; justify-content: space-between; }
+.qq { margin-bottom: 12px; font-size: 12.5px; }
+.qq .l { color: var(--text); margin-bottom: 5px; display: flex; gap: 6px; }
+.qq .l .n { color: var(--text-3); font-family: var(--mono); }
+.qq .a { height: 30px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--bg); padding: 0 10px; display: flex; align-items: center; font: 12px var(--mono); color: var(--text-3); }
+.qq .a.ok { border-color: #245c3c; color: var(--green); justify-content: space-between; }
+.chain { display: flex; align-items: center; gap: 6px; font: 11.5px var(--mono); flex-wrap: wrap; }
+.chain span { border: 1px solid var(--line-2); border-radius: 4px; padding: 3px 7px; color: var(--text-2); background: var(--panel); }
+.chain span.x { border-color: #5e2a2e; color: #ff8f94; background: var(--red-dim); }
+.chain span.e { border-style: dashed; color: var(--text-3); background: transparent; }
+.chain em { color: var(--text-3); font-style: normal; }
+.ev { font: 11.5px var(--mono); color: var(--text-2); padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; }
+.ev:last-child { border: 0; }
+.ev b { color: var(--amber); font-weight: 500; }
+.mentor { margin: 12px 16px 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: var(--text-2); background: var(--panel); }
+.mentor .who { font: 600 11px var(--mono); color: var(--violet); margin-bottom: 4px; }
+.foot { margin-top: auto; padding: 14px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+.foot .btn { white-space: nowrap; }
+.foot .x { font: 11.5px var(--mono); color: var(--text-3); margin-right: auto; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#f5b83d" stroke-width="2.4"/><circle cx="14.2" cy="10" r="4.2" fill="#f5b83d"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="hex" viewBox="0 0 24 24"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/></symbol>
+  <symbol id="fire" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.5 0-4-3-6-4-9.5-2 1.5-3 3.5-3 5.5-1-1-1.5-2-1.5-3.5C7.5 10 5 12.5 5 15.5 5 19.3 8 22 12 22z"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3zM12 15v6"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg class="logo"><use href="#logo"/></svg>vacuum<span style="color:var(--amber)">/</span>void <small>v0.3-beta</small></div>
+  <nav class="nav"><a>Dashboard</a><a>Learn</a><a>Labs</a><a class="on">Cases</a><a>Leaderboard</a></nav>
+  <div class="search"><svg class="i"><use href="#search"/></svg>Search modules, labs, CVEs<kbd>/</kbd></div>
+  <div class="chip-stat"><svg class="i" style="color:var(--amber)"><use href="#hex"/></svg><b>650</b></div>
+  <div class="chip-stat"><svg class="i" style="color:#ff8a4c"><use href="#fire"/></svg><b>7</b></div>
+  <svg class="i" style="color:var(--text-2)"><use href="#bell"/></svg>
+  <div class="avatar">MF</div>
+</header>
+
+<div class="case">
+  <span class="id">CASE-001</span>
+  <div><h1>The Midnight Breach</h1><div class="s">NovaTech SOC · 4.2 GB left db-01 at 02:14. Find out how it happened.</div></div>
+  <div class="steps">
+    <span class="d"><b>✓</b>Triage</span>
+    <span class="c"><b>2</b>Investigate</span>
+    <span><b>3</b>Attack path</span>
+    <span><b>4</b>Contain</span>
+    <span><b>5</b>Report</span>
+  </div>
+  <div class="timer"><small>TIME LEFT</small>18:42</div>
+</div>
+
+<div class="wrap">
+  <section class="alerts">
+    <div class="ph">Alerts <span>7 open · 2 closed</span></div>
+    <div class="al on"><div class="r1"><span class="sev c">CRIT</span><span class="t">02:14:09</span></div>
+      <div class="ti">Large outbound transfer from db-01</div><div class="m">10.0.2.20 → 45.33.32.156 · 4.2 GB</div></div>
+    <div class="al"><div class="r1"><span class="sev h">HIGH</span><span class="t">01:57:40</span></div>
+      <div class="ti">SSH login web-01 → db-01</div><div class="m">user=backup_svc · first seen</div><span class="pin">pinned</span></div>
+    <div class="al"><div class="r1"><span class="sev h">HIGH</span><span class="t">01:41:15</span></div>
+      <div class="ti">Command execution via /cgi-bin/</div><div class="m">web-01 · httpd spawned /bin/sh</div><span class="pin">pinned</span></div>
+    <div class="al"><div class="r1"><span class="sev m">MED</span><span class="t">01:41:12</span></div>
+      <div class="ti">Path traversal pattern in URI</div><div class="m">203.0.113.9 · AbuseIPDB 97%</div></div>
+    <div class="al"><div class="r1"><span class="sev m">MED</span><span class="t">01:12:03</span></div>
+      <div class="ti">Port scan against perimeter</div><div class="m">203.0.113.9 · 22,80,443,3306</div></div>
+    <div class="al"><div class="r1"><span class="sev l">LOW</span><span class="t">00:30:00</span></div>
+      <div class="ti" style="color:var(--text-2)">Scheduled backup job started</div><div class="m">cron · backup_svc</div></div>
+    <div class="al"><div class="r1"><span class="sev l">LOW</span><span class="t">23:58:44</span></div>
+      <div class="ti" style="color:var(--text-2)">Failed login (3x) on admin-pc</div><div class="m">user=hr.intern</div></div>
+  </section>
+
+  <section class="center">
+    <div class="query">
+      <div class="q"><svg class="i" style="width:14px;height:14px;color:var(--text-3)"><use href="#filter"/></svg><span><span class="k">host</span><span class="op">:</span><span class="v">web-01</span> <span class="op">OR</span> <span class="k">host</span><span class="op">:</span><span class="v">db-01</span> <span class="op">AND</span> <span class="k">time</span><span class="op">&gt;</span><span class="v">01:00</span></span></div>
+      <div class="sel">last 4h ▾</div>
+      <button class="btn">Search</button>
+    </div>
+    <div class="hist">
+      <div class="hh"><span><b>1,284</b> events</span><span>bucket: 5 min</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="axis"><span>23:00</span><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span></div>
+    </div>
+    <div class="tbl">
+      <table>
+        <tr><th style="width:24px"></th><th>time</th><th>host</th><th>source</th><th>src_ip</th><th>message</th></tr>
+        <tr><td class="pinbtn">·</td><td>01:12:03</td><td>fw-edge</td><td>iptables</td><td class="src">203.0.113.9</td><td class="msg">SYN dpt=22,80,443,3306 — 4 ports in 0.8s</td></tr>
+        <tr><td class="pinbtn">·</td><td>01:40:58</td><td>web-01</td><td>access.log</td><td class="src">203.0.113.9</td><td class="msg">"GET /index.html HTTP/1.1" 200 5120</td></tr>
+        <tr class="bad sel"><td class="pinbtn">·</td><td>01:41:12</td><td>web-01</td><td>access.log</td><td class="src">203.0.113.9</td><td class="msg">"GET /cgi-bin/.%2e/.%2e/.%2e/bin/sh" 200</td></tr>
+        <tr class="bad pinned"><td class="pinbtn">●</td><td>01:41:15</td><td>web-01</td><td>access.log</td><td class="src">203.0.113.9</td><td class="msg">"POST /cgi-bin/.%2e/.%2e/bin/sh" body="echo;id" 200</td></tr>
+        <tr class="bad"><td class="pinbtn">·</td><td>01:41:16</td><td>web-01</td><td>auditd</td><td>—</td><td class="msg">execve uid=33(www-data) cmd="/bin/sh -c id"</td></tr>
+        <tr><td class="pinbtn">·</td><td>01:49:02</td><td>web-01</td><td>auditd</td><td>—</td><td class="msg">open /opt/backup/.env uid=33</td></tr>
+        <tr class="bad pinned"><td class="pinbtn">●</td><td>01:57:40</td><td>db-01</td><td>sshd</td><td class="src">10.0.1.5</td><td class="msg">Accepted password for backup_svc from 10.0.1.5</td></tr>
+        <tr><td class="pinbtn">·</td><td>02:02:31</td><td>db-01</td><td>mysqld</td><td>localhost</td><td class="msg">mysqldump --all-databases (backup_svc)</td></tr>
+        <tr class="bad"><td class="pinbtn">·</td><td>02:14:09</td><td>db-01</td><td>netflow</td><td class="src">10.0.2.20</td><td class="msg">tcp/443 → 45.33.32.156 bytes=4,412,880,113</td></tr>
+        <tr><td class="pinbtn">·</td><td>02:31:50</td><td>db-01</td><td>sshd</td><td class="src">10.0.1.5</td><td class="msg">session closed for backup_svc</td></tr>
+      </table>
+      <div style="display:flex;justify-content:space-between;padding:10px 14px;font:11.5px var(--mono);color:var(--text-3)"><span>showing 10 of 1,284 · 5 flagged</span><span>← prev · page 1 / 129 · next →</span></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="nb">
+      <h6>CASE QUESTIONS <span>1 / 4</span></h6>
+      <div class="qq"><div class="l"><span class="n">1.</span>What was the initial access vector?</div><div class="a ok">CVE-2021-41773<span>✓ +75 XP</span></div></div>
+      <div class="qq"><div class="l"><span class="n">2.</span>Where did the attacker find the SSH password?</div><div class="a">path on web-01…</div></div>
+      <div class="qq" style="margin-bottom:0"><div class="l"><span class="n">3.</span>Which account was used to pivot?</div><div class="a">username…</div></div>
+    </div>
+    <div class="nb">
+      <h6>ATTACK CHAIN <span>drag to order</span></h6>
+      <div class="chain"><span class="x">203.0.113.9</span><em>→</em><span class="x">web-01</span><em>→</em><span>db-01</span><em>→</em><span class="e">?</span></div>
+    </div>
+    <div class="nb">
+      <h6>EVIDENCE <span>2 pinned</span></h6>
+      <div class="ev"><b>01:41:15</b>POST /cgi-bin/ … echo;id</div>
+      <div class="ev"><b>01:57:40</b>Accepted password for backup_svc</div>
+    </div>
+    <div class="mentor"><div class="who">mentor</div>Eight minutes after the shell, www-data opened a file in /opt/backup. Why would a web server read that?</div>
+    <div class="foot"><span class="x">hint: 25 tokens</span><button class="btn">Hint</button><button class="btn primary">Next step →</button></div>
+  </section>
+</div>
+<script>
+  const b = document.getElementById('bars');
+  const base = [6,5,7,4,6,5,8,6,5,4,7,5,6,5,4,6,5,7,6,5,4,5,6,5,  9,7,6,5,8,6,7,5,6,14,9,7,  8,7,6,22,18,9,8,7,6,10,9,8,  12,11,9,30,26,14,10,9,8,7,6,5];
+  base.forEach((v,k) => { const i = document.createElement('i'); i.style.height = (v/30*100)+'%';
+    if (k===39||k===40) i.className='hl'; if (k===51||k===52) i.className='cr'; if (k===33) i.className='hl'; b.appendChild(i); });
+</script>
+</body></html>

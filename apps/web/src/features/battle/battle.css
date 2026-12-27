@@ -1,0 +1,180 @@
+/* Red vs Blue: a match between somebody who attacks and somebody who defends. */
+.battle-page { --side: var(--cyan); --side-ink: var(--cyan-ink); --side-bg: var(--cyan-bg); --side-line: var(--cyan-line); }
+.battle-page .red { --side: var(--red); --side-ink: var(--red-ink); --side-bg: var(--red-bg); --side-line: var(--red-line); }
+.battle-page .blue { --side: var(--cyan); --side-ink: var(--cyan-ink); --side-bg: var(--cyan-bg); --side-line: var(--cyan-line); }
+.battle-page h2 { margin: 0; font-size: 17px; letter-spacing: -.2px; }
+
+/* Round, stolen data and players */
+.battle-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 34px; padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--text-soft); font-size: 14px; }
+.battle-top b { color: var(--text); font-size: 16px; }
+.battle-rounds > div { display: flex; gap: 4px; margin-top: 7px; }
+.battle-rounds i { width: 15px; height: 5px; border-radius: 3px; background: var(--panel-3); transition: background-color .3s ease; }
+.battle-rounds .over { background: var(--text-soft); }
+.battle-data { flex: 1; max-width: 340px; min-width: 170px; }
+.battle-data > div { height: 5px; margin-top: 7px; overflow: hidden; border-radius: 3px; background: var(--panel-3); }
+.battle-data i { display: block; height: 100%; border-radius: inherit; background: var(--red); transition: width .7s ease; }
+.battle-who { display: flex; gap: 20px; margin-left: auto; }
+.battle-who span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.battle-who span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--side); }
+.battle-who b { font-size: 14px; }
+.battle-quit { height: 34px; padding: 0 4px; border: 0; background: transparent; color: var(--text-soft); font-size: 13.5px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; cursor: pointer; }
+.battle-quit:hover { color: var(--red-ink); text-decoration-color: currentColor; }
+
+.battle-main { display: grid; grid-template-columns: minmax(0, 1fr) 356px; min-height: 502px; }
+.battle-side { display: grid; padding: 18px 20px 20px; border-left: 1px solid var(--line); }
+
+/* The network */
+.battle-map { display: block; width: 100%; height: 100%; min-height: 0; background: radial-gradient(var(--line) 1px, transparent 1.4px) 0 0 / 20px 20px, var(--inset); }
+.battle-map text { fill: var(--text); font: 600 14px 'DM Sans', sans-serif; text-anchor: middle; user-select: none; }
+.battle-map .battle-gb { fill: var(--text-soft); font-size: 12px; font-weight: 400; }
+.battle-link { fill: none; stroke: color-mix(in srgb, var(--text-soft) 42%, var(--inset)); stroke-width: 2.2; }
+.battle-link.mail { stroke-dasharray: 1 8; stroke-linecap: round; stroke-width: 3; }
+.battle-link.closed { stroke-dasharray: 5 9; opacity: .5; }
+.battle-sign circle { fill: var(--panel-2); stroke: var(--line-strong); }
+.battle-sign svg { color: var(--text-soft); }
+.battle-sign.closed circle { stroke: var(--cyan); stroke-width: 1.6; }
+.battle-sign.closed path { stroke: var(--cyan-ink); stroke-width: 2.2; stroke-linecap: round; }
+.battle-sign .battle-near { fill: none; stroke: transparent; stroke-width: 26; cursor: pointer; }
+.battle-leak { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 1 13; animation: battle-leak 1s linear infinite; }
+@keyframes battle-leak { to { stroke-dashoffset: -14; } }
+.battle-net path { fill: var(--panel-2); stroke: var(--text-soft); stroke-width: 1.8; stroke-linejoin: round; }
+.battle-machine { --device: var(--cyan); }
+.battle-machine.held { --device: var(--red); }
+.battle-machine .lan-body { stroke-width: 1.5; }
+.battle-area { fill: var(--panel); stroke: var(--line-strong); transition: stroke .2s ease, fill .3s ease; }
+.battle-machine.pick { cursor: pointer; }
+.battle-machine.pick:hover .battle-area { stroke: var(--text-soft); }
+.battle-machine.held .battle-area { fill: var(--red-bg); stroke: var(--red-line); }
+.battle-machine.held .battle-gb { fill: var(--red-ink); font-weight: 700; }
+.battle-machine.on .battle-area { stroke: var(--accent); stroke-width: 2; }
+.battle-badge circle { fill: var(--panel-2); stroke: var(--cyan); stroke-width: 1.4; }
+.battle-badge svg { color: var(--cyan-ink); }
+.battle-badge.door circle { stroke: var(--red); }
+.battle-badge.door svg { color: var(--red-ink); }
+
+/* One round: the attack is on its way (.75 s), then everybody sees what became of it. */
+.battle-round { pointer-events: none; }
+.battle-dot circle { fill: var(--red); animation: battle-arrive .2s ease .72s forwards; }
+.battle-dot circle:first-child { opacity: .3; }
+@keyframes battle-arrive { to { opacity: 0; } }
+.battle-hit { --tone: var(--red); }
+.battle-hit.stopped { --tone: var(--cyan); }
+.battle-hit circle { fill: none; stroke: var(--tone); stroke-width: 4; opacity: 0; animation: battle-burst .95s ease-out .75s both; }
+.battle-hit path { stroke: var(--tone); stroke-width: 6; stroke-linecap: round; opacity: 0; animation: battle-show 1.1s ease .75s both; }
+@keyframes battle-burst { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes battle-show { 0%, 100% { opacity: 0; } 20%, 75% { opacity: 1; } }
+.battle-guard { fill: color-mix(in srgb, var(--cyan) 13%, transparent); stroke: var(--cyan); stroke-width: 2.4; opacity: 0; animation: battle-show 1.7s ease both; }
+
+/* What happened, in words */
+.battle-story { min-height: 98px; padding: 15px 20px 17px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.battle-story p { margin: 0; }
+.battle-story > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 28px; animation: rise-in .35s ease; }
+.battle-story .red, .battle-story .blue { padding-left: 13px; border-left: 3px solid var(--side); }
+.battle-story .lesson { grid-column: 1 / -1; display: flex; gap: 9px; color: var(--text-soft); font-size: 14px; }
+.battle-story .lesson svg { flex: none; margin-top: 3px; color: var(--accent-ink); }
+.battle-story a { margin-left: 7px; color: var(--text-soft); font: 12px 'Space Mono', monospace; text-underline-offset: 3px; text-decoration-color: var(--line-strong); white-space: nowrap; }
+.battle-story a:hover { color: var(--text); }
+
+/* Choosing a move */
+.battle-picker { display: flex; flex-direction: column; min-width: 0; }
+.battle-places { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 0; }
+.battle-places button { height: 32px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel-2); color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer; }
+.battle-places button:hover { color: var(--text); }
+.battle-places button.held { border-color: var(--red-line); color: var(--red-ink); }
+.battle-places button[aria-pressed="true"] { border-color: var(--accent); background: var(--panel-3); color: var(--text); }
+.battle-known { margin: 11px 0 0; color: var(--text-soft); font-size: 13px; line-height: 1.45; }
+.battle-moves { flex: 1; display: grid; align-content: start; gap: 7px; min-height: 262px; margin: 12px 0 14px; }
+.battle-moves > p { margin: 4px 0; color: var(--text-soft); font-size: 14px; line-height: 1.5; }
+.battle-moves button { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--text); text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.battle-moves button:hover:not(:disabled) { border-color: var(--side-line); }
+.battle-moves button:disabled { cursor: default; }
+.battle-moves button:disabled:not([aria-pressed="true"]) { opacity: .5; }
+.battle-moves button[aria-pressed="true"] { border-color: var(--side); background: var(--side-bg); }
+.battle-moves svg { flex: none; color: var(--side-ink); }
+.battle-moves span { flex: 1; min-width: 0; }
+.battle-moves b { display: block; font-size: 14px; }
+.battle-moves small { display: block; margin-top: 1px; color: var(--text-soft); font-size: 12.5px; line-height: 1.4; }
+.battle-moves code { color: var(--muted); font: 11px 'Space Mono', monospace; }
+
+/* Before and after a match */
+.battle-start { align-self: center; }
+.battle-start > p { margin: 8px 0 16px; color: var(--text-soft); font-size: 14.5px; line-height: 1.55; }
+.battle-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 18px; }
+.battle-sides button { display: grid; justify-items: start; gap: 5px; padding: 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel-2); color: var(--text); text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.battle-sides button:hover { border-color: var(--side); }
+.battle-sides button[aria-pressed="true"] { border-color: var(--side); background: var(--side-bg); }
+.battle-sides svg { color: var(--side-ink); }
+.battle-sides b { font-size: 15.5px; }
+.battle-sides small { color: var(--text-soft); font-size: 13px; line-height: 1.4; }
+.battle-start fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+.battle-start legend { margin-bottom: 6px; padding: 0; color: var(--text-soft); font-size: 13px; }
+.battle-start fieldset > div { display: grid; grid-template-columns: repeat(3, 1fr); height: 40px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--inset); }
+.battle-start label { display: grid; place-items: center; border-radius: 6px; color: var(--text-soft); font-size: 13.5px; cursor: pointer; }
+.battle-start label:hover { color: var(--text); }
+.battle-start label.on { background: var(--panel-3); color: var(--text); font-weight: 600; }
+.battle-start label:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.battle-result { align-self: center; animation: rise-in .4s ease; }
+.battle-result h2 { color: var(--side-ink); font-size: 30px; letter-spacing: -.8px; }
+.battle-result p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.55; }
+.battle-result .battle-advice { color: var(--text-soft); }
+.battle-result ul { display: grid; gap: 7px; margin: 16px 0 14px; padding: 0; list-style: none; font-size: 13.5px; }
+.battle-result li { display: grid; grid-template-columns: 84px 1fr 48px; align-items: center; gap: 10px; }
+.battle-result li i { height: 7px; border-radius: 4px; background: var(--red); }
+.battle-result li b { text-align: right; }
+.battle-result > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.battle-result > div p { grid-column: 1 / -1; color: var(--text-soft); font-size: 13.5px; }
+.battle-result > div .primary:first-child:nth-last-child(2n + 1) { grid-column: 1 / -1; }
+.battle-replay { align-self: center; }
+.battle-replay p { margin: 8px 0 16px; color: var(--text-soft); font-size: 14.5px; line-height: 1.5; }
+.battle-replay > div { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; margin-bottom: 8px; }
+.battle-replay > div .button { padding: 0; }
+.battle-hint { margin: 12px 0 0; padding: 11px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); font-size: 14.5px; }
+
+/* Under the board */
+.battle-log, .battle-lower { margin-top: 18px; }
+.battle-log, .battle-rules, .battle-matches { padding: 17px 20px 18px; }
+.battle-log ol { display: grid; gap: 1px; margin: 10px 0 0; padding: 0; list-style: none; }
+.battle-log li { display: grid; grid-template-columns: 24px 1fr 1fr 56px; align-items: baseline; gap: 14px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; animation: rise-in .35s ease; }
+.battle-log li > b { color: var(--muted); font: 12px 'Space Mono', monospace; }
+.battle-log span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--side); }
+.battle-log .stopped { color: var(--text-soft); text-decoration: line-through; text-decoration-color: var(--muted); }
+.battle-log small { margin-left: 8px; color: var(--text-soft); font-size: 13px; }
+.battle-log em { color: var(--red-ink); font-size: 13px; font-style: normal; font-weight: 700; text-align: right; }
+.battle-lower { display: grid; grid-template-columns: minmax(0, 1fr) 356px; align-items: start; gap: 18px; }
+.battle-lower > div { display: grid; gap: 18px; }
+.battle-rules ul { display: grid; gap: 9px; max-width: 76ch; margin: 12px 0 0; padding: 0 0 0 18px; font-size: 14.5px; line-height: 1.55; }
+.battle-rules li::marker { color: var(--accent-ink); }
+.battle-matches header { display: flex; align-items: baseline; justify-content: space-between; }
+.battle-matches header span { color: var(--text-soft); font-size: 14px; }
+.battle-matches ul { max-height: 330px; margin: 10px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.battle-matches li { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.battle-matches li > b { width: 40px; color: var(--text-soft); font-size: 13.5px; }
+.battle-matches .won { color: var(--green-ink); }
+.battle-matches li > span { flex: 1; min-width: 0; }
+.battle-matches i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--side); }
+.battle-matches small { display: block; margin-top: 2px; color: var(--text-soft); font-size: 13px; }
+
+@media (max-width: 1120px) {
+  .battle-lower { grid-template-columns: minmax(0, 1fr); }
+  /* The story of a round comes right under the map, the next move after it. */
+  .battle-board { display: flex; flex-direction: column; }
+  .battle-main { display: contents; }
+  .battle-side { order: 1; border-top: 1px solid var(--line); border-left: 0; }
+  .battle-map { flex: none; height: auto; max-height: 440px; scroll-margin-top: 76px; }
+  .battle-moves { min-height: 0; }
+}
+@media (max-width: 760px) {
+  /* Round and stolen data side by side, the players and "Give up" below. */
+  .battle-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; padding: 13px 15px 9px; }
+  .battle-rounds i { flex: 1; width: auto; }
+  .battle-data { min-width: 0; }
+  .battle-who { display: grid; grid-area: 2 / 1 / auto / -1; grid-template-columns: fit-content(118px) minmax(0, max-content); min-width: 0; margin: 0; padding-right: 66px; gap: 16px; line-height: 34px; }
+  .battle-quit { grid-area: 2 / 1 / auto / -1; justify-self: end; }
+  .battle-side { padding: 16px 15px; }
+  .battle-story { min-height: 148px; padding: 14px 15px; }
+  .battle-story > div { grid-template-columns: minmax(0, 1fr); }
+  .battle-log, .battle-rules, .battle-matches { padding: 15px; }
+  .battle-log li { grid-template-columns: 20px 1fr 48px; gap: 4px 10px; }
+  .battle-log .blue { grid-column: 2; }
+  .battle-log em { grid-column: 3; grid-row: 1; }
+}

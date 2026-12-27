@@ -1,0 +1,44 @@
+.mission-page { max-width: 940px; }
+.mission-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 44px; margin-bottom: 14px; padding: 22px 24px; }
+.mission-summary h2 { margin: 0 0 4px; font-size: 19px; }
+.mission-summary p { margin: 0 0 14px; color: var(--text-soft); font-size: 15px; line-height: 1.5; }
+.mission-summary dl { display: flex; gap: 32px; margin: 0; }
+.mission-summary dt { color: var(--text-soft); font-size: 13px; }
+.mission-summary dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; }
+.mission-note { margin: 0 0 14px; padding: 14px 18px; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.mission-tasks { margin: 0; padding: 0; list-style: none; }
+.mission-tasks > li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; align-items: start; gap: 6px 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.mission-tasks > li:last-child { border-bottom: 0; }
+.mission-mark { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--line-strong); border-radius: 50%; }
+.done > .mission-mark { border-color: var(--green); background: var(--green); color: var(--on-status); }
+.mission-task { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.mission-task h3 { margin: 0; font-size: 16px; line-height: 1.5; }
+.done .mission-task h3 { color: var(--text-soft); }
+.mission-task > p { max-width: 58ch; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.mission-task > .action-error { color: var(--red-ink); }
+.mission-task > div:empty { display: contents; }
+.mission-task a, .mission-note a { color: var(--accent); text-underline-offset: 3px; }
+.mission-xp { padding-top: 4px; color: var(--muted); font: 13px 'Space Mono'; white-space: nowrap; }
+.mission-tasks > li > .button { grid-column: 4; }
+.mission-foot { margin: 14px 4px 0; color: var(--text-soft); font-size: 13px; line-height: 1.5; }
+
+.daily-quiz { display: grid; gap: 18px; width: 100%; padding-top: 6px; }
+.daily-quiz p { margin: 0; font-size: 15px; }
+.daily-quiz fieldset { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+.daily-quiz legend { margin-bottom: 6px; padding: 0; font-size: 15px; font-weight: 600; line-height: 1.45; }
+.daily-quiz label { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px; border-radius: 9px; color: var(--text-soft); font-size: 15px; cursor: pointer; }
+.daily-quiz label:hover { background: var(--panel-2); }
+.daily-quiz label:has(:checked) { background: var(--accent-bg); color: var(--text); }
+.daily-quiz input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+.daily-quiz-end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.daily-quiz-end span, .daily-quiz-wait { color: var(--text-soft); font-size: 14px; }
+.daily-quiz ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.daily-quiz li b { display: block; font-size: 15px; line-height: 1.45; }
+.daily-quiz li span { color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.daily-quiz > .button { justify-self: start; }
+
+@media (max-width: 700px) {
+  .mission-summary { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .mission-tasks > li { grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px 12px; padding: 16px; }
+  .mission-tasks > li > .button { grid-column: 2; justify-self: start; }
+}

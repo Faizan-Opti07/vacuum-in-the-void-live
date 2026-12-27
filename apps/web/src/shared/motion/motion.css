@@ -1,0 +1,27 @@
+/* Shared animation pieces. Reduced-motion is handled once, in styles/base.css. */
+.burst { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
+.burst i {
+  grid-area: 1 / 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  animation: burst 1s cubic-bezier(.1, .8, .3, 1);
+}
+.burst i:nth-child(3n) { background: var(--accent-2); border-radius: 50%; }
+.burst i:nth-child(4n) { background: var(--cyan); }
+@keyframes burst {
+  from { opacity: 1; transform: scale(.4); }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(240deg); }
+}
+.reveal-line { display: block; min-height: 1lh; animation: line-in .12s ease backwards; }
+@keyframes line-in { from { opacity: 0; } }
+.hash-progress { position: relative; display: block; padding-bottom: 8px; color: var(--accent); }
+.hash-progress i { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 3px; background: var(--accent); transform-origin: left; animation: draw-x linear backwards; }
+.arrive { animation: rise-in .3s ease backwards; }
+@keyframes draw-x { from { transform: scaleX(0); } }
+@keyframes draw-y { from { transform: scaleY(0); } }
+@keyframes stop-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.7); } 60% { transform: scale(1.08); } }

@@ -1,0 +1,14 @@
+/* Above the page and its menus; clicks go straight through him. */
+.dragon-pet { position: fixed; inset: 0; z-index: 150; width: 100vw; height: 100vh; pointer-events: none; transition: opacity .4s ease; }
+.dragon-pet.resting { opacity: .22; }
+
+/* Mano, the kitten who strolls after the pointer. Clicks go straight through him too. */
+.kitten-pet { position: fixed; left: 0; top: 0; z-index: 149; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.kitten-pet.here { opacity: 1; }
+.kitten-pet.here.resting { opacity: .25; }
+.kitten-pet canvas { display: block; width: 100%; height: 100%; }
+.kitten-pet > div { position: relative; width: 100%; height: 100%; }
+.kitten-shadow { position: absolute; left: 24%; bottom: 6px; width: 52%; height: 12px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
+/* His love hearts fly over the whole window. */
+.kitten-hearts { position: fixed; inset: 0; z-index: 148; width: 100vw; height: 100vh; pointer-events: none; }
+@media print { .kitten-pet, .kitten-hearts { display: none; } }

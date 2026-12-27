@@ -1,0 +1,23 @@
+/* Only the sign itself has a colour: an open ring and a line. Green means on and red means off, in every theme. */
+@property --power { syntax: '<color>'; inherits: true; initial-value: #2fd079; }
+.power-button {
+  --power: light-dark(#12854a, #2fd079);
+  display: grid; flex: none; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--power); cursor: pointer; transition: --power .2s;
+}
+.power-button svg { width: 25px; height: 25px; overflow: visible; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--power) 55%, transparent)); transition: scale .2s ease; }
+.power-button path { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; transition: translate .2s ease; }
+.power-button:is(:hover, :focus-visible, :active) { --power: light-dark(#d01f36, #ff4d5e); }
+/* The line slides down into the ring, like a switch that is pressed. */
+.power-button:is(:hover, :focus-visible) path:last-child { translate: 0 1.6px; }
+.power-button:active svg { scale: .9; }
+.power-button:focus-visible { outline: 2px solid var(--power); outline-offset: 1px; }
+
+.power-down { position: fixed; inset: 0; z-index: 9000; transition: opacity .4s; }
+.power-down.off { opacity: 0; }
+.power-down i { position: absolute; left: 0; width: 100%; height: 50.2%; background: #000; animation: power-close .42s cubic-bezier(.7, 0, .9, .5) backwards; }
+.power-down i:first-child { top: 0; transform-origin: top; }
+.power-down i:nth-child(2) { bottom: 0; transform-origin: bottom; }
+.power-down b { position: absolute; left: 0; top: calc(50% - 2px); width: 100%; height: 4px; border-radius: 4px; background: #fff; box-shadow: 0 0 26px 6px #ff3b4a; transform: scaleX(0); animation: power-line .3s .38s ease-in; }
+@keyframes power-close { from { transform: scaleY(0); } }
+@keyframes power-line { from { transform: scaleX(1); opacity: 1; } 80% { transform: scaleX(.01); opacity: 1; } to { transform: scaleX(0); opacity: 0; } }

@@ -1,0 +1,141 @@
+/* My networks: the list, and the page where one network is built and attacked. */
+.networks-page { max-width: 1080px; }
+.networks-columns { display: grid; grid-template-columns: minmax(0, 1fr) 350px; align-items: start; gap: 14px; }
+.networks-page h2, .network-page h2 { margin: 0; font-size: 17px; line-height: 1.35; outline: none; overflow-wrap: anywhere; }
+.networks-list { padding: 20px 0 6px; }
+.networks-list h2, .networks-list > p { margin: 0 22px 14px; }
+.networks-list > p { color: var(--text-soft); font-size: 15px; }
+.networks-list ul { margin: 0; padding: 0; list-style: none; }
+.networks-list li { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; border-top: 1px solid var(--line); padding-right: 22px; }
+.networks-list a { display: grid; flex: 1; gap: 2px; min-width: 0; padding: 13px 0 13px 22px; text-decoration: none; }
+.networks-list a b { overflow-wrap: anywhere; }
+.networks-list a:hover b { color: var(--accent); }
+.networks-list a:focus-visible { outline-offset: -3px; }
+.networks-list a span, .networks-score { color: var(--text-soft); font-size: 13px; }
+.networks-score { white-space: nowrap; }
+.networks-score b { color: var(--text); font-size: 17px; }
+.networks-new { display: grid; gap: 16px; padding: 20px 22px 22px; }
+.networks-new .button { justify-self: start; }
+.networks-new fieldset { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; }
+.networks-new legend { margin-bottom: 4px; padding: 0; color: var(--text-soft); font-size: 13px; font-weight: 600; }
+.networks-new fieldset label { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 8px 0; cursor: pointer; }
+.networks-new fieldset input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); }
+.networks-new fieldset span { color: var(--text-soft); font-size: 13px; line-height: 1.5; }
+.networks-new fieldset b { display: block; color: var(--text); font-size: 14px; }
+
+/* Form parts */
+.net-form { display: grid; justify-items: start; gap: 12px; }
+.net-form > .net-field, .net-pair, .net-line { width: 100%; }
+.net-field { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.net-field + .net-field { margin-top: 0; }
+.net-field > span { color: var(--text-soft); font-size: 13px; font-weight: 600; }
+.net-field input, .net-field select { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--inset); color: var(--text); font: 15px 'DM Sans', sans-serif; }
+.net-field option, .net-field optgroup { background: var(--panel); color: var(--text); }
+.net-field [aria-invalid="true"] { border-color: var(--red); }
+.net-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.net-pair > div { display: grid; align-content: start; gap: 10px; }
+.net-line { display: flex; align-items: flex-end; gap: 10px; }
+.net-line .net-field { flex: 1; }
+.net-check { display: flex; align-items: center; gap: 9px; min-height: 28px; font-size: 14px; }
+.net-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+
+/* One network */
+.network-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; color: var(--text-soft); font-size: 14px; text-decoration: none; }
+.network-back:hover { color: var(--text); }
+.network-page .page-heading { margin-bottom: 16px; }
+.network-page .page-heading h1 { overflow-wrap: anywhere; }
+.network-page .page-heading p { max-width: 85ch; color: var(--text-soft); font-size: 14px; line-height: 1.5; }
+.network-columns { display: grid; grid-template-columns: minmax(0, 1fr) 370px; grid-template-areas: "board side" "runs side"; grid-template-rows: auto 1fr; align-items: start; gap: 14px; }
+.network-board { grid-area: board; display: grid; gap: 12px; padding: 14px; }
+.network-side { grid-area: side; }
+.network-runs { grid-area: runs; }
+
+.network-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.network-tabs button { height: 46px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-soft); font-size: 14px; font-weight: 700; cursor: pointer; }
+.network-tabs button:hover { color: var(--text); }
+.network-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--text); }
+.network-tabs button:focus-visible { outline-offset: -4px; }
+.network-panel { display: grid; justify-items: start; gap: 14px; padding: 18px; }
+.network-panel > * { width: 100%; }
+.network-panel > .button { width: auto; }
+.network-panel p { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.network-panel .action-error { color: var(--red-ink); }
+.network-panel a, .network-runs a { color: var(--accent); text-underline-offset: 3px; }
+.network-panel > section { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.network-panel h3 { margin: 0; font-size: 15px; }
+.network-panel h4 { margin: 4px 0 -4px; font-size: 14px; }
+.network-remove { display: grid; justify-items: start; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.network-remove > div { display: flex; gap: 8px; }
+
+.net-items { margin: 0; padding: 0; list-style: none; }
+.net-items li { display: flex; align-items: center; gap: 6px; min-height: 42px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.net-items li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.net-items small { display: block; color: var(--text-soft); font-size: 13px; }
+.net-items em { display: block; color: var(--orange-ink); font-style: normal; }
+.net-items code { width: 22px; color: var(--text-soft); font: 13px 'Space Mono'; }
+.net-items .allow { color: var(--green-ink); }
+.net-items .block { color: var(--red-ink); }
+.net-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--text-soft); cursor: pointer; }
+.net-icon:hover:not(:disabled) { background: var(--panel-2); color: var(--text); }
+.net-icon:disabled { opacity: .35; cursor: default; }
+
+.net-result h3 { outline: none; font-size: 17px; }
+.net-result.good h3 { color: var(--green-ink); }
+.net-result.warn h3 { color: var(--orange-ink); }
+.net-result.bad h3 { color: var(--red-ink); }
+.net-result dl { display: grid; gap: 9px; margin: 0; font-size: 14px; line-height: 1.5; }
+.net-result dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+.net-result summary { width: max-content; color: var(--text-soft); font-size: 14px; font-weight: 600; cursor: pointer; }
+.net-steps { display: grid; gap: 7px; margin: 10px 0 0; padding: 0 0 0 22px; color: var(--text-soft); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.net-steps .blocked { color: var(--orange-ink); }
+.net-steps .exploited { color: var(--red-ink); }
+
+.network-panel .net-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.net-score strong { color: var(--text); font-size: 40px; line-height: 1; }
+.net-score span { color: var(--orange-ink); font-size: 13px; }
+.net-report { display: grid; gap: 12px; }
+.net-report:empty { display: none; }
+.net-points, .net-advice { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; }
+.net-points li { display: grid; grid-template-columns: 34px 1fr; }
+.net-points b { color: var(--red-ink); }
+.net-points span, .net-advice span { color: var(--text-soft); overflow-wrap: anywhere; }
+.net-advice b { display: block; }
+
+.network-runs.panel { padding: 18px 0 4px; }
+.network-runs h2, .network-runs > p { margin: 0 20px 14px; }
+.network-runs p { color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.network-runs ol { margin: 0; padding: 0; list-style: none; }
+.network-runs > ol > li { border-top: 1px solid var(--line); }
+.network-runs li > button { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1.5fr) auto; align-items: center; gap: 4px 14px; width: 100%; min-height: 46px; padding: 10px 20px; border: 0; background: transparent; color: var(--text); font-size: 14px; text-align: left; cursor: pointer; }
+.network-runs li > button:hover { background: var(--panel-2); }
+.network-runs li > button:focus-visible { outline-offset: -3px; }
+.network-runs li > button > span, .network-runs time { color: var(--text-soft); }
+.network-runs time { font-size: 13px; }
+.network-runs .net-outcome.good { color: var(--green-ink); }
+.network-runs .net-outcome.warn { color: var(--orange-ink); }
+.network-runs .net-outcome.bad { color: var(--red-ink); }
+.network-runs li > p { margin: 0; padding: 0 20px 14px; }
+.net-run { display: grid; justify-items: start; gap: 12px; padding: 0 20px 16px; }
+.net-run .net-steps { list-style: decimal; padding-left: 22px; }
+.net-run p { margin: 0; }
+
+@media (max-width: 1080px) {
+  .network-columns { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "side" "runs"; }
+}
+@media (max-width: 860px) {
+  .networks-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .network-board { padding: 12px; }
+  .network-board .lan-table svg { min-width: 620px; }
+  .network-board .lan-device text { font-size: 15px; }
+  .network-board .lan-device .lan-ip, .network-board .lan-device .lan-mark { font-size: 13px; }
+  .net-icon { width: 38px; height: 38px; }
+  .net-field input, .net-field select { height: 44px; font-size: 16px; }
+  .networks-list li { flex-wrap: wrap; padding-bottom: 12px; }
+  .networks-list a { flex: 1 1 100%; padding: 12px 22px 0; }
+  .networks-score { padding-left: 22px; }
+  .network-runs li > button { grid-template-columns: minmax(0, 1fr) auto; }
+  .network-runs li > button > .net-outcome { grid-row: 2; grid-column: 1 / -1; }
+  .network-runs li > button > span:not(.net-outcome) { grid-row: 3; grid-column: 1 / -1; }
+}

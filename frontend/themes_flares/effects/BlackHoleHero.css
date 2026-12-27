@@ -1,0 +1,24 @@
+/* Black hole hero canvas (effects/BlackHoleHero.jsx). Fills its positioned parent. */
+.ff-auth__blackhole {
+  position: absolute;
+  inset: 0;
+  background: #02010a;
+}
+/* Static illustration when the canvas cannot draw (Req 9.12). */
+.ff-auth__blackhole[data-fallback] {
+  background:
+    radial-gradient(circle at 50% 50%, #000 0 10%, transparent 10.5%),
+    radial-gradient(circle at 50% 50%, transparent 0 11%, #ffb066 13%, #ff7a2f 17%, rgba(255, 122, 47, 0) 30%),
+    radial-gradient(circle at 20% 25%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 65% 15%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 80%, #fff 0 1px, transparent 2px),
+    #02010a;
+}
+.ff-auth__blackhole-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

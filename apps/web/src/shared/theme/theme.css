@@ -1,0 +1,41 @@
+/* Theme menu, animated page background and the effect played when the theme changes. */
+.theme-menu { width: 236px; }
+.theme-list { max-height: min(430px, calc(100dvh - 300px)); overflow-y: auto; scrollbar-width: thin; }
+.theme-menu button svg { margin-left: auto; color: var(--accent); }
+.theme-menu button[aria-pressed="true"] { color: var(--text); background: var(--panel-3); }
+.theme-swatch { width: 20px; height: 20px; flex: none; border-radius: 50%; }
+.theme-still { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 11px 11px 7px; border-top: 1px solid var(--line); color: var(--text-soft); font-size: 14px; cursor: pointer; }
+.theme-still + .theme-still { margin-top: 0; padding-top: 4px; border-top: 0; }
+.theme-pets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 11px 11px 5px; border: 0; border-top: 1px solid var(--line); }
+.theme-pets legend { float: left; width: 100%; margin-bottom: 1px; padding: 0; color: var(--text-soft); font-size: 14px; }
+.theme-pets label { position: relative; display: grid; flex: 1; place-content: center; min-height: 44px; padding: 3px 7px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; cursor: pointer; }
+.theme-pets small { color: var(--text-soft); font-size: 12px; font-weight: 400; }
+.theme-pets input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme-pets label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.theme-pets label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-sub { margin-left: 28px; }
+.theme-still input { width: 18px; height: 18px; margin: 0 1px; accent-color: var(--accent); }
+
+.theme-background { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--backdrop); }
+.theme-background canvas { display: block; width: 100%; height: 100%; opacity: var(--scene-strength, 1); }
+:root[data-scene] body { background: transparent; }
+
+
+.theme-switch { position: fixed; inset: 0; z-index: 200; overflow: hidden; pointer-events: none; }
+.theme-switch i { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); border-radius: 50%; scale: 0; }
+.theme-switch[data-effect='reveal'] i { background: #040d14; }
+.theme-switch[data-to='light'] i { background: #f6f7fb; }
+.theme-switch[data-to='white'] i { background: #fff; }
+.theme-switch[data-effect='flare'] i { background: radial-gradient(circle closest-side, #fff1c2, #ffb347 18%, #ff5a2a 42%, #b3171e 68%, #120405 88%); }
+.theme-switch[data-effect='suck-in'] i { left: 50%; top: 50%; background: radial-gradient(circle closest-side, #000 0 18%, #ffb35c 21%, rgba(255, 94, 126, .55) 34%, transparent 70%); }
+.theme-switch[data-effect='freeze'] i { inset: 0; width: auto; height: auto; margin: 0; border-radius: 0; background: linear-gradient(var(--from), #e0f7ff, rgba(186, 230, 253, .75) 60%, rgba(186, 230, 253, .35)); }
+.theme-switch[data-effect='freeze'] i:nth-child(1) { --from: 180deg; bottom: 45%; transform-origin: top; }
+.theme-switch[data-effect='freeze'] i:nth-child(2) { --from: 0deg; top: 45%; transform-origin: bottom; }
+.theme-switch[data-effect='freeze'] i:nth-child(3) { --from: 90deg; right: 45%; transform-origin: left; }
+.theme-switch[data-effect='freeze'] i:nth-child(4) { --from: 270deg; left: 45%; transform-origin: right; }
+/* Five round petals that share one centre and open into a flower. */
+.theme-switch[data-effect='bloom'] i { width: calc(var(--size) * .62); height: calc(var(--size) * .62); margin: calc(var(--size) * -.58) 0 0 calc(var(--size) * -.31); transform-origin: 50% calc(var(--size) * .58); background: radial-gradient(circle at 50% 94%, #8f2f5c, #d9739f 45%, #f7b9d2 80%); }
+.theme-switch[data-effect='bloom'] i:nth-child(2) { rotate: 72deg; }
+.theme-switch[data-effect='bloom'] i:nth-child(3) { rotate: 144deg; }
+.theme-switch[data-effect='bloom'] i:nth-child(4) { rotate: 216deg; }
+.theme-switch[data-effect='bloom'] i:nth-child(5) { rotate: 288deg; }

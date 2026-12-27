@@ -1,0 +1,167 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>vacuum in the void :: lab :: build a dmz</title>
+<link rel="stylesheet" href="retro.css">
+<style>
+body { width: 1366px; }
+.rh { background: #000; padding: 22px 0; }
+.rh .wrapw { display: flex; gap: 22px; align-items: center; }
+.rh .ic { width: 86px; height: 86px; background: #1b1e21; border: 1px solid #333; display: grid; place-items: center; }
+.rh h1 { font: 400 28px 'Ubuntu Mono'; color: var(--white); }
+.rh p { color: var(--txt2); font-size: 14px; }
+.rh .meta { margin-top: 6px; font-size: 13.5px; }
+.rh .meta span { margin-right: 16px; }
+.rh .r { margin-left: auto; text-align: right; font-size: 13.5px; }
+.rh .r .pbar { width: 200px; margin: 6px 0 4px auto; }
+.tabs { background: var(--hdr); }
+.tabs .wrapw { display: flex; gap: 0; font-size: 14.5px; }
+.tabs span { padding: 9px 18px; color: var(--txt2); }
+.tabs span.on { background: var(--bg); color: var(--white); }
+
+.g { display: grid; grid-template-columns: 430px 1fr; gap: 22px; margin-top: 22px; }
+.task { margin-bottom: 10px; border: 1px solid var(--line); }
+.task .h { background: var(--hdr); padding: 8px 12px; font-size: 14.5px; color: var(--white); display: flex; gap: 10px; }
+.task .h .ok { color: var(--grn); margin-left: auto; }
+.task .h .n { color: var(--acc); }
+.task.done .h { color: var(--txt2); }
+.task .b { padding: 12px 14px; font-size: 14px; background: var(--bg2); }
+.task .b p { margin-bottom: 10px; }
+.task code { background: #111; color: var(--acc); padding: 0 4px; }
+.qa { margin-top: 12px; }
+.qa label { display: block; color: var(--white); margin-bottom: 4px; }
+.qa .row { display: flex; gap: 6px; }
+.qa .row .in { flex: 1; }
+.qa .right { color: #155724; background: #d4edda; border-color: #c3e6cb; }
+
+.sim { border: 1px solid var(--line); }
+.sim .bar1 { background: var(--hdr); padding: 6px 10px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.sim .bar1 .t { color: var(--white); margin-right: 10px; }
+.sim .bar1 .x { color: var(--txt2); }
+.sim .bar1 .x.on { color: var(--acc); }
+.sim .bar1 .rt { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+select.s { font: 13.5px 'Ubuntu Mono'; background: #fff; color: #222; border: 1px solid #999; padding: 3px; }
+.cv { background: #16191c; background-image: linear-gradient(#1f2327 1px, transparent 1px), linear-gradient(90deg, #1f2327 1px, transparent 1px); background-size: 20px 20px; height: 380px; position: relative; }
+.side2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.small { font-size: 13.5px; }
+</style></head>
+<body>
+<div class="hdr"><div class="wrapw" style="width:auto;padding:0 30px">
+  <div class="logo">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#f0a020" stroke-width="3"/><circle cx="23" cy="17" r="6" fill="#f0a020"/></svg>
+    <div>vacuum in the void<small>CYBER RANGE</small></div>
+  </div>
+  <div class="menu">
+    <a>[ dashboard ]</a><a>[ learn ]</a><a class="on">[ labs ]</a><a>[ cases ]</a><a>[ hall of fame ]</a><a>[ store ]</a><a class="u">[ faizan.arif ▾ ]</a>
+  </div>
+</div></div>
+
+<div class="rh"><div class="wrapw" style="width:auto;padding:0 30px">
+  <div class="ic"><svg width="56" height="56" viewBox="0 0 56 56"><g fill="none" stroke="#f0a020" stroke-width="2"><rect x="6" y="10" width="44" height="36"/><path d="M6 22h44M6 34h44M28 10v12M17 22v12M39 22v12M28 34v12"/></g></svg></div>
+  <div>
+    <h1>Build a DMZ for NovaTech</h1>
+    <p>Put the web server in its own zone and make sure a hacked web box can't reach the database.</p>
+    <div class="meta"><span class="c-acc">medium</span><span class="c-dim">level 2 · firewall engineering</span><span class="c-dim">~45 min</span><span class="c-dim">by m.abbas</span><span class="c-dim">1,203 users joined</span></div>
+  </div>
+  <div class="r">
+    <div class="c-dim">your progress</div>
+    <div class="pbar"><i style="width:60%"></i></div>
+    <div class="c-w">3 / 5 tasks</div>
+  </div>
+</div></div>
+<div class="tabs"><div class="wrapw" style="width:auto;padding:0 30px"><span class="on">tasks</span><span>scoreboard</span><span>discuss (38)</span><span>writeups (locked)</span><span>ask the mentor</span></div></div>
+
+<div style="padding:0 30px">
+<div class="g">
+  <div>
+    <div class="task done"><div class="h"><span class="n">Task 1</span> Drop the web server into its own zone<span class="ok">✔</span></div></div>
+    <div class="task done"><div class="h"><span class="n">Task 2</span> Allow HTTPS from the internet<span class="ok">✔</span></div></div>
+    <div class="task done"><div class="h"><span class="n">Task 3</span> Stop the DMZ talking to the database<span class="ok">✔</span></div></div>
+    <div class="task">
+      <div class="h"><span class="n">Task 4</span> Run the attack and read the result</div>
+      <div class="b">
+        <p>Click <code>run attack</code> with the attacker at <code>203.0.113.9</code>.</p>
+        <p>For every hop the engine checks 3 things, in this order:<br>
+        1. can the packet <span class="c-w">reach</span> the host (firewall rules)<br>
+        2. is the service <span class="c-w">vulnerable</span> (version vs CVE list)<br>
+        3. can the exploit <span class="c-w">run</span> (preconditions like cgi on)</p>
+        <p>If all three pass, the host is owned and becomes a pivot.</p>
+        <div class="qa"><label>Which rule stopped the pivot to db-01?</label>
+          <div class="row"><span class="in right">#2</span><span class="btn grey" style="color:var(--grn);border-color:var(--grn)">correct</span></div></div>
+        <div class="qa"><label>Which CVE let the attacker onto web-01?</label>
+          <div class="row"><span class="in" style="color:#999">CVE-****-*****</span><span class="btn fill">submit</span></div></div>
+        <div class="qa"><span class="btn grey">hint (25 tokens)</span></div>
+      </div>
+    </div>
+    <div class="task"><div class="h"><span class="n">Task 5</span> Get your posture score above 85</div></div>
+  </div>
+
+  <div>
+    <div class="sim">
+      <div class="bar1">
+        <span class="t">NetPathSim</span>
+        <span class="x on">[select]</span><span class="x">[link]</span><span class="x">[zone]</span><span class="x">[+ device]</span><span class="x">[what-if]</span><span class="x">[undo]</span>
+        <span class="rt"><span class="c-dim">algo</span><select class="s"><option>BFS</option></select><span class="c-dim">from</span><select class="s"><option>attacker</option></select><span class="btn red" style="padding:3px 12px">run attack</span></span>
+      </div>
+      <div class="cv">
+        <svg width="100%" height="380" viewBox="0 0 880 380" font-family="Ubuntu Mono">
+          <rect x="20" y="20" width="160" height="340" fill="none" stroke="#6b3030" stroke-dasharray="6 4"/>
+          <text x="30" y="38" fill="#a35a5a" font-size="13">internet</text>
+          <rect x="400" y="20" width="230" height="150" fill="none" stroke="#6b5520" stroke-dasharray="6 4"/>
+          <text x="410" y="38" fill="#b08a3a" font-size="13">dmz 10.0.1.0/24</text>
+          <rect x="400" y="200" width="460" height="160" fill="none" stroke="#3d5a1f" stroke-dasharray="6 4"/>
+          <text x="410" y="218" fill="#7fa63a" font-size="13">lan 10.0.2.0/24</text>
+
+          <g stroke="#555" stroke-width="2" fill="none"><path d="M300 190 H350 V290 H470"/><path d="M570 290 H680"/><path d="M760 290 H790"/></g>
+          <path d="M140 190 H245" stroke="#e04f4f" stroke-width="2.5"/>
+          <path d="M300 190 H350 V95 H480" stroke="#e04f4f" stroke-width="2.5" fill="none"/>
+          <path d="M540 95 H720 V180" stroke="#e04f4f" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+          <text x="726" y="185" fill="#8fc31f" font-size="14">X dropped (rule #2)</text>
+          <text x="150" y="182" fill="#a35a5a" font-size="12">tcp/443</text>
+          <text x="560" y="88" fill="#a35a5a" font-size="12">tcp/3306 ?</text>
+
+          <!-- nodes: plain boxes with labels, like an old visio/packet tracer look -->
+          <g font-size="13" text-anchor="middle">
+            <rect x="60" y="165" width="80" height="50" fill="#2a1a1a" stroke="#e04f4f" stroke-width="2"/><text x="100" y="195" fill="#e04f4f">ATTACKER</text>
+            <text x="100" y="235" fill="#9aa0a6" font-size="12">203.0.113.9</text>
+            <rect x="245" y="165" width="55" height="50" fill="#2b2b2b" stroke="#f0a020" stroke-width="2"/><text x="272" y="195" fill="#f0a020">FW</text>
+            <text x="272" y="235" fill="#9aa0a6" font-size="12">fw-edge</text>
+            <rect x="480" y="70" width="60" height="50" fill="#2a1a1a" stroke="#e04f4f" stroke-width="2"/><text x="510" y="100" fill="#e04f4f">WEB</text>
+            <text x="510" y="140" fill="#9aa0a6" font-size="12">web-01 10.0.1.5</text>
+            <text x="510" y="155" fill="#e04f4f" font-size="12">** OWNED **</text>
+            <rect x="470" y="275" width="100" height="30" fill="#2b2b2b" stroke="#777" stroke-width="2"/><text x="520" y="295" fill="#bbb">switch</text>
+            <rect x="680" y="265" width="80" height="50" fill="#1c2a14" stroke="#8fc31f" stroke-width="2"/><text x="720" y="295" fill="#8fc31f">DB</text>
+            <text x="720" y="335" fill="#9aa0a6" font-size="12">db-01 10.0.2.20</text>
+            <rect x="790" y="270" width="55" height="40" fill="#2b2b2b" stroke="#777" stroke-width="2"/><text x="817" y="295" fill="#bbb">PC</text>
+            <text x="817" y="330" fill="#9aa0a6" font-size="12">admin-pc</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="side2">
+      <div class="box">
+        <div class="bh"><span>fw-edge :: rules (first match wins)</span><a>+ add rule</a></div>
+        <table class="t small">
+          <tr><th>#</th><th>src</th><th>dst</th><th>proto</th><th>port</th><th>action</th></tr>
+          <tr><td>1</td><td>any</td><td>10.0.1.5</td><td>tcp</td><td>443</td><td class="c-grn">ALLOW</td></tr>
+          <tr><td>2</td><td>10.0.1.0/24</td><td>10.0.2.0/24</td><td>any</td><td>any</td><td class="c-red">DENY</td></tr>
+          <tr><td>3</td><td>any</td><td>any</td><td>tcp</td><td>22</td><td class="c-red">DENY</td></tr>
+          <tr><td>*</td><td>any</td><td>any</td><td>any</td><td>any</td><td class="c-red">DENY</td></tr>
+        </table>
+      </div>
+      <div class="term">
+        <div class="tb"><i style="background:#e9564c"></i><i style="background:#27ae60"></i><i style="background:#f1c40f"></i><span style="font-size:12px;color:#555;margin-left:8px">simulation log :: run #7</span></div>
+<pre><span style="color:#888">[21:04:11]</span> hop 1 attacker -&gt; web-01:443
+           reach <span style="color:#8fc31f">OK</span>  (rule #1 allow)
+           vuln  <span style="color:#8fc31f">OK</span>  Apache 2.4.49
+           exec  <span style="color:#8fc31f">OK</span>  <span style="color:#e04f4f">web-01 owned</span>
+<span style="color:#888">[21:04:12]</span> hop 2 web-01 -&gt; db-01:3306
+           reach <span style="color:#e04f4f">NO</span>  (rule #2 deny)
+<span style="color:#f0a020">posture score: 68/100</span>  (was 46)
+tip: patch apache or disable cgi_</pre>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="foot"><div class="wrapw" style="width:auto;padding:0 30px"><span>vacuum in the void &copy; 2026 · CS-301L semester project · air university islamabad</span><span>[ about ] [ privacy ] [ verify a certificate ] [ github ]</span></div></div>
+</body></html>

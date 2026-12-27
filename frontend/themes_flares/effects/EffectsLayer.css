@@ -1,0 +1,21 @@
+.ff-effects {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ff-z-effects, 0);
+  pointer-events: none;
+  overflow: hidden;
+}
+.ff-effects__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* No 2D context (or a drawing error): show the static background (Req 9.12). */
+.ff-effects[data-fallback] {
+  background: var(--ff-static-bg);
+}
+.ff-effects[data-fallback] .ff-effects__canvas {
+  display: none;
+}

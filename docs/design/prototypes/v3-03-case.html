@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>vacuum in the void :: case 001</title>
+<link rel="stylesheet" href="retro.css">
+<style>
+body { width: 1366px; }
+.hero { background: #000; text-align: center; padding: 26px 0 22px; }
+.hero h1 { font: 400 34px 'Ubuntu Mono'; color: var(--white); }
+.hero .s { color: var(--red); font-size: 15px; margin-top: 4px; }
+.hero .m { color: var(--txt2); font-size: 14px; margin-top: 10px; }
+.steps { background: var(--hdr); text-align: center; padding: 9px 0; font-size: 14.5px; color: var(--txt2); }
+.steps b { font-weight: 400; color: var(--acc); }
+.steps .d { color: var(--grn); }
+
+.g { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; padding: 22px 30px 0; }
+.al { font-size: 13.5px; }
+.al td { vertical-align: top; }
+.sev { font-size: 12px; padding: 0 4px; }
+.sev.c { background: var(--red); color: #000; } .sev.h { background: #c8661b; color: #000; } .sev.m { background: #3b6e8f; color: #fff; } .sev.l { background: #555; color: #ddd; }
+.qbar { display: flex; gap: 6px; margin-bottom: 10px; }
+.qbar .in { flex: 1; }
+.chart { display: flex; align-items: flex-end; gap: 2px; height: 70px; border-bottom: 1px solid #555; padding: 0 2px; }
+.chart i { flex: 1; background: #555; }
+.chart i.a { background: var(--acc); } .chart i.r { background: var(--red); }
+.ax { display: flex; justify-content: space-between; font-size: 12px; color: var(--txt2); margin: 3px 0 14px; }
+.logs { font-size: 13px; }
+.logs td { white-space: nowrap; }
+.logs tr.bad td { color: #f08080; }
+.logs tr.pin td:first-child { color: var(--acc); }
+.qs { font-size: 14px; }
+.qs .q { margin-bottom: 12px; }
+.qs .q div:first-child { color: var(--white); margin-bottom: 4px; }
+.qs .in { display: block; width: 100%; }
+.qs .ok { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+.mentor { font-size: 13.5px; }
+.mentor .w { color: #b48ee0; }
+</style></head>
+<body>
+<div class="hdr"><div class="wrapw" style="width:auto;padding:0 30px">
+  <div class="logo">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#f0a020" stroke-width="3"/><circle cx="23" cy="17" r="6" fill="#f0a020"/></svg>
+    <div>vacuum in the void<small>CYBER RANGE</small></div>
+  </div>
+  <div class="menu">
+    <a>[ dashboard ]</a><a>[ learn ]</a><a>[ labs ]</a><a class="on">[ cases ]</a><a>[ hall of fame ]</a><a>[ store ]</a><a class="u">[ faizan.arif ▾ ]</a>
+  </div>
+</div></div>
+
+<div class="hero">
+  <h1>[ case 001 :: the midnight breach ]</h1>
+  <div class="s">02:14 AM - 4.2 GB left the NovaTech database. nobody on shift noticed.</div>
+  <div class="m">difficulty: hard · reward: 300 xp + signed certificate · 143 solves · time left <span class="c-acc">18:42</span></div>
+</div>
+<div class="steps"><span class="d">1. triage ✔</span> &nbsp;&gt;&gt;&nbsp; <b>2. investigate</b> &nbsp;&gt;&gt;&nbsp; 3. attack path &nbsp;&gt;&gt;&nbsp; 4. contain &nbsp;&gt;&gt;&nbsp; 5. report</div>
+
+<div class="g">
+  <div>
+    <div class="box">
+      <div class="bh"><span>SIEM alerts</span><span class="c-dim">7 open</span></div>
+      <table class="t al">
+        <tr><td><span class="sev c">CRIT</span></td><td class="c-w">outbound 4.2GB from db-01<br><span class="c-dim">02:14 · to 45.33.32.156</span></td></tr>
+        <tr><td><span class="sev h">HIGH</span></td><td class="c-w">ssh web-01 -&gt; db-01<br><span class="c-dim">01:57 · user backup_svc</span></td></tr>
+        <tr><td><span class="sev h">HIGH</span></td><td class="c-w">httpd spawned /bin/sh<br><span class="c-dim">01:41 · web-01</span></td></tr>
+        <tr><td><span class="sev m">MED</span></td><td class="c-w">path traversal in URI<br><span class="c-dim">01:41 · abuseipdb 97%</span></td></tr>
+        <tr><td><span class="sev m">MED</span></td><td class="c-w">port scan on perimeter<br><span class="c-dim">01:12 · 203.0.113.9</span></td></tr>
+        <tr><td><span class="sev l">LOW</span></td><td>backup job started<br><span class="c-dim">00:30 · cron</span></td></tr>
+        <tr><td><span class="sev l">LOW</span></td><td>3 failed logins admin-pc<br><span class="c-dim">23:58 · hr.intern</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <div class="qbar"><span class="in" style="color:#333">host=web-01 OR host=db-01 | time &gt; 01:00</span><span class="btn fill">search</span><span class="btn grey">clear</span></div>
+    <div class="c-dim" style="font-size:13px;margin-bottom:4px">1284 events (5 min buckets)</div>
+    <div class="chart" id="ch"></div>
+    <div class="ax"><span>23:00</span><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span></div>
+    <table class="t logs">
+      <tr><th>*</th><th>time</th><th>host</th><th>src</th><th>message</th></tr>
+      <tr><td></td><td>01:12:03</td><td>fw-edge</td><td>203.0.113.9</td><td>SYN dpt=22,80,443,3306</td></tr>
+      <tr><td></td><td>01:40:58</td><td>web-01</td><td>203.0.113.9</td><td>"GET /index.html" 200</td></tr>
+      <tr class="bad"><td></td><td>01:41:12</td><td>web-01</td><td>203.0.113.9</td><td>"GET /cgi-bin/.%2e/.%2e/bin/sh" 200</td></tr>
+      <tr class="bad pin"><td>*</td><td>01:41:15</td><td>web-01</td><td>203.0.113.9</td><td>"POST /cgi-bin/.%2e/.%2e/bin/sh" echo;id</td></tr>
+      <tr class="bad"><td></td><td>01:41:16</td><td>web-01</td><td>-</td><td>execve uid=33 "/bin/sh -c id"</td></tr>
+      <tr><td></td><td>01:49:02</td><td>web-01</td><td>-</td><td>open /opt/backup/.env uid=33</td></tr>
+      <tr class="bad pin"><td>*</td><td>01:57:40</td><td>db-01</td><td>10.0.1.5</td><td>Accepted password for backup_svc</td></tr>
+      <tr><td></td><td>02:02:31</td><td>db-01</td><td>localhost</td><td>mysqldump --all-databases</td></tr>
+      <tr class="bad"><td></td><td>02:14:09</td><td>db-01</td><td>10.0.2.20</td><td>tcp/443 -&gt; 45.33.32.156 4.2GB</td></tr>
+    </table>
+    <div class="c-dim" style="font-size:13px;margin-top:6px">click a row to pin it as evidence · page 1 of 129 &nbsp;<a>next &gt;</a></div>
+  </div>
+
+  <div>
+    <div class="box" style="margin-bottom:16px">
+      <div class="bh"><span>questions</span><span class="c-dim">1/4</span></div>
+      <div class="bb qs">
+        <div class="q"><div>1. initial access vector?</div><span class="in ok">CVE-2021-41773 ✔</span></div>
+        <div class="q"><div>2. where was the ssh password?</div><span class="in" style="color:#999">/path/to/file</span></div>
+        <div class="q"><div>3. account used to pivot?</div><span class="in" style="color:#999">username</span></div>
+        <span class="btn fill">submit answers</span>
+      </div>
+    </div>
+    <div class="box" style="margin-bottom:16px">
+      <div class="bh"><span>evidence (2)</span></div>
+      <div class="bb" style="font-size:13px">
+        <div><span class="c-acc">01:41:15</span> POST /cgi-bin/ echo;id</div>
+        <div><span class="c-acc">01:57:40</span> ssh ok backup_svc</div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="bh"><span>mentor</span><span class="c-dim">hints, not answers</span></div>
+      <div class="bb mentor"><span class="w">mentor:</span> 8 minutes after the shell, www-data opened something in /opt/backup. why would a web server read that?</div>
+    </div>
+  </div>
+</div>
+<div class="foot"><div class="wrapw" style="width:auto;padding:0 30px"><span>vacuum in the void &copy; 2026 · CS-301L semester project · air university islamabad</span><span>[ about ] [ privacy ] [ verify a certificate ] [ github ]</span></div></div>
+<script>
+const v=[6,5,7,4,6,5,8,6,5,4,7,5,6,5,4,6,5,7,6,5,4,5,6,5,9,7,6,5,8,6,7,5,6,14,9,7,8,7,6,22,18,9,8,7,6,10,9,8,12,11,9,30,26,14,10,9,8,7,6,5];
+const c=document.getElementById('ch'); v.forEach((x,k)=>{const i=document.createElement('i');i.style.height=(x/30*100)+'%';if(k==33||k==39||k==40)i.className='a';if(k==51||k==52)i.className='r';c.appendChild(i);});
+</script>
+</body></html>

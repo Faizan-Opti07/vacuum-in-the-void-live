@@ -1,0 +1,12 @@
+/* Aurora theme: night-sky backdrop. The curtains and stars are drawn on the canvas (scenes/aurora.js). */
+.ff-aurora {
+  display: none;
+}
+.ff-effects[data-fx-theme='aurora'] {
+  background:
+    radial-gradient(ellipse 100% 55% at 50% 0%, rgba(34, 211, 238, 0.12), rgba(4, 13, 20, 0) 70%),
+    linear-gradient(180deg, #071a2b 0%, #04101a 55%, #02080d 100%);
+}
+.ff-effects[data-fx-theme='aurora'][data-fallback] {
+  background: var(--ff-static-bg);
+}

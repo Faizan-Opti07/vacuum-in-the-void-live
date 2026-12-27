@@ -1,0 +1,71 @@
+.certificates-page { max-width: 1060px; }
+.verify-page { max-width: 940px; }
+.course-certificate, .certificate-held { margin-bottom: 34px; }
+.course-progress { margin-top: 14px; padding: 24px; }
+.course-progress h2, .certificate-revoked h2, .eligibility h2, .verify-result h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.35; }
+.course-progress p, .certificate-revoked p, .eligibility p, .verify-result p { max-width: 64ch; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.6; }
+.course-progress ul { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.course-progress li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 72px; align-items: center; gap: 16px; font-size: 14px; }
+.course-progress li a { color: var(--text); font-weight: 600; text-underline-offset: 3px; }
+.course-progress li b { color: var(--text-soft); font-weight: 600; text-align: right; }
+.course-form { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.course-form .action-error { color: var(--red-ink); }
+.course-form > p { margin-top: 10px; }
+.certificate-revoked { margin-bottom: 14px; padding: 20px 24px; }
+.certificate-revoked h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.certificate-revoked code { font: 700 14px 'Space Mono'; }
+
+.eligibility { display: grid; justify-items: start; gap: 14px; padding: 24px; }
+.eligibility { margin-bottom: 14px; }
+.eligibility h2 { margin-bottom: -8px; }
+.eligibility ul, .verify-result ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.eligibility li, .verify-result li { display: grid; grid-template-columns: 17px 1fr; align-items: start; gap: 10px; font-size: 15px; line-height: 1.4; }
+.eligibility li svg, .verify-result li svg { margin-top: 2px; }
+.eligibility li svg { color: var(--orange); }
+.eligibility li.met svg, .verify-result li.ok svg { color: var(--green); }
+.eligibility .eligibility-message { color: var(--text); font-size: 15px; }
+.eligibility .action-error { color: var(--red-ink); }
+
+.verify-form { margin-bottom: 14px; padding: 20px 24px; }
+.verify-form label, .course-form label { display: block; margin-bottom: 8px; color: var(--text-soft); font-size: 14px; font-weight: 600; }
+.verify-form > div, .course-form > div { display: flex; gap: 10px; }
+.verify-form input, .course-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--inset); color: var(--text); font: 16px 'DM Sans', sans-serif; }
+.verify-form input { font-family: 'Space Mono', monospace; text-transform: uppercase; }
+.verify-form input::placeholder { color: var(--muted); }
+.verify-form input[aria-invalid="true"] { border-color: var(--red); }
+.verify-form .button, .course-form .button { height: 44px; padding: 0 22px; }
+.verify-form p { margin-top: 10px; }
+
+.verify-result { margin-bottom: 14px; padding: 24px; }
+.verify-page .certificate-sheet { margin-bottom: 14px; }
+.verify-result.good { border-color: var(--green-line); }
+.verify-result.bad { border-color: var(--red-line); }
+.verify-result.good h2 { color: var(--green-ink); }
+.verify-result.bad h2 { color: var(--red-ink); }
+.verify-result ul { margin-top: 18px; }
+.verify-result li svg { color: var(--red); }
+.verify-result dl { margin: 0; border-top: 1px solid var(--line); }
+.verify-result dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.verify-result dt { color: var(--text-soft); }
+.verify-result dd { margin: 0; overflow-wrap: anywhere; }
+.verify-result .fingerprints { display: grid; gap: 14px; margin-top: 20px; padding: 16px 18px; border: 0; border-radius: 10px; background: #0a0b12; }
+.verify-result .fingerprints div { display: block; padding: 0; border: 0; }
+.fingerprints dt { margin-bottom: 7px; font-size: 13px; }
+.fingerprints .fingerprint-lines { height: 24px; }
+.fingerprints code { display: block; margin-top: 6px; color: var(--text); font: 13px/1.5 'Space Mono'; }
+.verify-result details { margin-top: 18px; font-size: 14px; }
+.verify-result details:first-child { margin-top: 0; }
+.verify-result summary { width: max-content; color: var(--text-soft); font-weight: 600; cursor: pointer; }
+.verify-result details p { margin-top: 10px; }
+.verify-result a { color: var(--accent); text-underline-offset: 3px; }
+.verify-result h3 { margin: 16px 0 6px; font-size: 14px; }
+.verify-result pre { margin: 0; padding: 12px 14px; border-radius: 9px; background: var(--inset); color: var(--text-soft); font: 13px/1.55 'Space Mono'; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .course-progress, .certificate-revoked, .eligibility, .verify-result, .verify-form { padding: 18px; }
+  .course-progress li { grid-template-columns: 104px minmax(0, 1fr) 62px; gap: 10px; }
+  .course-form > div { flex-direction: column; }
+  .course-form input { flex: none; }
+  .verify-result dl div { grid-template-columns: minmax(0, 1fr); }
+  .certificate-actions .button { flex: 1 1 100%; }
+}

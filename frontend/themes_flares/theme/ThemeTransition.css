@@ -1,0 +1,67 @@
+.ff-tt {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ff-z-transition, 70);
+  pointer-events: none;
+  overflow: hidden;
+}
+.ff-tt__hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  margin: -70vmax 0 0 -70vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #000 0 18%, #ffb35c 21%, rgba(255, 94, 126, 0.55) 34%, rgba(0, 0, 0, 0) 70%);
+  opacity: 0;
+}
+.ff-tt__frost {
+  position: absolute;
+  opacity: 0;
+  background: linear-gradient(var(--ff-frost-dir, 180deg), rgba(224, 247, 255, 0.92), rgba(186, 230, 253, 0.45) 60%, rgba(186, 230, 253, 0));
+  backdrop-filter: blur(3px);
+}
+.ff-tt__frost--top {
+  inset: 0 0 auto 0;
+  height: 55%;
+  transform-origin: 50% 0;
+}
+.ff-tt__frost--bottom {
+  inset: auto 0 0 0;
+  height: 55%;
+  transform-origin: 50% 100%;
+  --ff-frost-dir: 0deg;
+}
+.ff-tt__frost--left {
+  inset: 0 auto 0 0;
+  width: 55%;
+  transform-origin: 0 50%;
+  --ff-frost-dir: 90deg;
+}
+.ff-tt__frost--right {
+  inset: 0 0 0 auto;
+  width: 55%;
+  transform-origin: 100% 50%;
+  --ff-frost-dir: 270deg;
+}
+.ff-tt__circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.ff-tt__fade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Solar Flare: a radial burst of plasma that fills the screen, then clears. */
+.ff-tt__flare {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle closest-side, #fff1c2 0, #ffb347 18%, #ff5a2a 42%, #b3171e 68%, var(--ff-tt-bg, #120405) 88%);
+}

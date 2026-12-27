@@ -1,0 +1,143 @@
+/* Constellation: the sky with every expert as a star, live sessions, profiles, the expert desk and the admin check. */
+.experts-page h2, .expert-desk h2 { margin: 0 0 12px; font-size: 18px; }
+.experts-page h3, .expert-desk h3 { margin: 0; font-size: 16px; }
+
+.experts-sky { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 300px; margin-bottom: 26px; overflow: hidden; }
+.sky-words { align-self: center; padding: 30px 8px 30px 32px; }
+.sky-words h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -1px; line-height: 1.05; }
+.sky-words p { max-width: 46ch; margin: 0; color: var(--text-soft); font-size: 16px; line-height: 1.6; }
+.sky-map { position: relative; background: radial-gradient(ellipse 70% 70% at 62% 45%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 75%); }
+.sky-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-map line { stroke: var(--accent); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .45; animation: sky-line .9s ease backwards; }
+.sky-map > i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--text-soft); opacity: .5; animation: sky-blink 5s ease-in-out infinite; }
+.sky-map a { position: absolute; display: grid; justify-items: center; gap: 5px; transform: translate(-50%, -21px); text-decoration: none; animation: sky-star .6s ease backwards; }
+.sky-map a b, .expert-star { display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--accent), var(--accent-2)); color: var(--on-accent); font-weight: 800; }
+.sky-map a b { width: 42px; height: 42px; font-size: 14px; box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 45%, transparent); transition: transform .2s ease; }
+.sky-map a:hover b { transform: scale(1.12); }
+.sky-map a span { max-width: 120px; overflow: hidden; color: var(--text-soft); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.sky-map a.live b { outline: 2px solid var(--red); outline-offset: 3px; }
+@keyframes sky-line { from { opacity: 0; } }
+@keyframes sky-blink { 50% { opacity: .12; } }
+@keyframes sky-star { from { opacity: 0; transform: translate(-50%, -21px) scale(.4); } }
+
+.experts-columns { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 26px; align-items: start; }
+.experts-columns section + section { margin-top: 30px; }
+.experts-columns aside { display: grid; gap: 14px; }
+.experts-columns aside section + section { margin-top: 0; }
+.experts-none { margin: 0; padding: 20px 22px; color: var(--text-soft); line-height: 1.55; }
+.experts-side { display: flex; gap: 13px; padding: 18px; color: inherit; text-decoration: none; }
+.experts-side > svg { flex: none; margin-top: 1px; color: var(--accent); }
+.experts-side > div { flex: 1; min-width: 0; }
+.experts-side h2 { margin: 0 0 5px; font-size: 15px; }
+.experts-side p { margin: 0; color: var(--text-soft); font-size: 13.5px; line-height: 1.5; }
+.experts-side .button { margin-top: 13px; }
+.experts-side ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.experts-side ol li { display: flex; justify-content: space-between; gap: 10px; }
+.experts-side ol span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.experts-side ol b { flex: none; color: var(--accent); }
+.experts-side.link:hover { border-color: var(--accent); }
+
+.session-list, .expert-cards, .expert-card ul { margin: 0; padding: 0; list-style: none; }
+.session-list { display: grid; gap: 10px; }
+.session-list > li { display: flex; justify-content: space-between; gap: 20px; padding: 17px 20px; animation: session-in .4s ease backwards; }
+.session-list > li.is-live { border-color: color-mix(in srgb, var(--red) 55%, var(--line)); }
+@keyframes session-in { from { opacity: 0; transform: translateY(8px); } }
+.session-when { display: flex; align-items: center; gap: 7px; margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 700; }
+.session-when span { color: var(--muted); font-weight: 600; }
+.is-live .session-when { color: var(--red-ink); }
+.session-by, .session-about { margin: 4px 0 0; color: var(--text-soft); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.session-act { flex: none; display: grid; justify-items: end; align-content: center; gap: 8px; }
+.session-act > span { display: flex; align-items: center; gap: 6px; color: var(--text-soft); font-size: 13px; }
+.session-act small { color: var(--green); font-size: 12.5px; }
+
+.skill-filter { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.skill-filter button, .when-choice button { min-height: 34px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 18px; background: transparent; color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer; }
+.skill-filter button:hover:not(:disabled, [aria-pressed='true']) { color: var(--text); border-color: var(--accent); }
+.skill-filter button[aria-pressed='true'], .when-choice button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.skill-filter button:disabled { opacity: .5; cursor: default; }
+.expert-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.expert-card { display: flex; flex-direction: column; gap: 13px; padding: 19px; scroll-margin-top: 90px; }
+.expert-card:target { border-color: var(--accent); }
+.expert-card header { display: flex; align-items: center; gap: 12px; }
+.expert-card header > div { flex: 1; min-width: 0; }
+.expert-card header p { margin: 3px 0 0; color: var(--text-soft); font-size: 13.5px; overflow-wrap: anywhere; }
+.expert-card h3 { display: flex; align-items: center; gap: 6px; }
+.expert-sample { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text-soft); font-size: 11.5px; font-weight: 600; line-height: 1.5; vertical-align: 1px; }
+.expert-card h3 .expert-sample { margin-left: 2px; }
+.experts-note { margin: -4px 0 14px; color: var(--muted); font-size: 13.5px; }
+.expert-card h3 svg { flex: none; color: var(--accent); }
+.expert-card header em { padding: 3px 9px; border-radius: 10px; background: var(--red-bg); color: var(--red-ink); font-size: 12px; font-style: normal; font-weight: 700; }
+.expert-star { flex: none; width: 46px; height: 46px; font-size: 15px; }
+.expert-bio { flex: 1; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.expert-card ul { color: var(--text); font-size: 13px; line-height: 1.6; }
+.expert-card ul li { display: inline; }
+.expert-card ul li + li::before { content: ' · '; color: var(--muted); }
+.expert-card footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.expert-card footer small { color: var(--muted); font-size: 12.5px; }
+.expert-card footer a { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-left: auto; color: var(--accent); font-weight: 600; }
+.expert-problem { margin: 0 0 12px; padding: 10px 13px; border-radius: 9px; background: var(--red-bg); color: var(--red-ink); font-size: 14px; line-height: 1.45; }
+
+/* Expert desk and admin check */
+.expert-desk { max-width: 860px; }
+.expert-desk > section, .expert-desk > form, .expert-desk > article { margin-bottom: 18px; }
+.desk-status { display: flex; gap: 16px; padding: 22px 24px; }
+.desk-status > svg { flex: none; color: var(--accent); }
+.desk-status.good > svg { color: var(--green); }
+.desk-status.bad > svg { color: var(--red); }
+.desk-status h2 { margin-bottom: 6px; }
+.desk-status p { max-width: 64ch; margin: 0 0 6px; color: var(--text-soft); font-size: 14.5px; line-height: 1.6; }
+.proof-code { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.proof-code code, .review-card ol code { padding: 7px 12px; border-radius: 8px; background: var(--inset); color: var(--accent); font: 700 16px 'Space Mono', monospace; letter-spacing: 1px; }
+.desk-actions, .desk-cancel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.desk-cancel { margin-top: 10px; }
+.desk-sure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--text-soft); font-size: 14px; }
+.expert-form { display: grid; gap: 18px; padding: 24px; }
+.expert-form > div:first-child p { margin: -6px 0 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.expert-form .auth-submit { width: auto; justify-self: start; padding: 0 22px; }
+.expert-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.expert-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.expert-form .skill-filter { margin: 0; }
+.expert-form legend, .expert-area label, label.expert-area, .expert-select { color: var(--text-soft); font-size: 13px; font-weight: 600; }
+.expert-form legend { margin-bottom: 9px; padding: 0; }
+.expert-area textarea, .expert-select input, .expert-select select, .stage-questions textarea {
+  display: block; width: 100%; margin-top: 7px; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--inset); color: var(--text); font-family: inherit; font-size: 15px; line-height: 1.5; color-scheme: dark; resize: vertical;
+}
+:root:is([data-theme='light'], [data-theme='white']) .expert-select input { color-scheme: light; }
+.expert-select input, .expert-select select { height: 46px; padding-block: 0; }
+.expert-select option { background: var(--panel); color: var(--text); }
+.expert-area textarea:focus, .expert-select :is(input, select):focus, .stage-questions textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.expert-area small { display: block; margin-top: 6px; color: var(--muted); font-size: 12.5px; }
+.expert-area.invalid small, .expert-error, .expert-select small { color: var(--red-ink); font-size: 13px; }
+.expert-error, .expert-select small { display: block; margin-top: 7px; }
+.expert-area.invalid textarea, .expert-select.invalid input { border-color: var(--red); }
+.when-choice { display: flex; gap: 7px; }
+.when-choice button { display: inline-flex; align-items: center; gap: 6px; }
+.review-card { padding: 20px 22px; }
+.review-card header { display: flex; justify-content: space-between; gap: 14px; }
+.review-card header p, .review-card > p { margin: 5px 0 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.review-card header em { flex: none; color: var(--red-ink); font-size: 13px; font-style: normal; font-weight: 700; }
+.review-card header em.verified { color: var(--green); }
+.review-card .review-skills { color: var(--text); }
+.review-card ol { display: grid; gap: 10px; margin: 16px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; }
+.review-card ol a { color: var(--accent); overflow-wrap: anywhere; }
+.review-seen { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14.5px; cursor: pointer; }
+.review-seen input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.review-card .expert-area { display: block; margin: 14px 0; }
+.review-card .desk-actions { margin-top: 14px; }
+
+@media (max-width: 1000px) { .experts-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .experts-sky { grid-template-columns: minmax(0, 1fr); }
+  .sky-words { padding: 24px 20px 6px; }
+  .sky-map { min-height: 230px; }
+  .sky-map a { transform: translate(-50%, -17px); }
+  .sky-map a b { width: 34px; height: 34px; font-size: 12px; }
+  .sky-map a span { display: none; } /* the names are in the cards below */
+  .session-list > li { flex-direction: column; gap: 14px; }
+  .session-act { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .desk-status { padding: 18px; }
+  .expert-form { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-map line, .sky-map > i, .sky-map a, .session-list > li { animation: none; }
+}

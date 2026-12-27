@@ -1,0 +1,154 @@
+.ff-fx {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ff-z-fx, 60);
+  pointer-events: none;
+}
+.ff-fx__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Small black hole used by the Swallow_Animation. */
+.ff-hole {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(circle closest-side, #000 0 30%, transparent 31%),
+    conic-gradient(from 0deg, #ffb35c, #ff5e7e, #8b5cf6, #ffb35c);
+  box-shadow: 0 0 40px 8px var(--ff-accent, #ff5e7e);
+  animation:
+    ff-hole-in 250ms var(--ff-ease-out) both,
+    ff-spin 1s linear infinite;
+}
+@keyframes ff-hole-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+/* Frozen look: desaturated, 500 ms transition both ways (Req 11.6, 11.7). */
+.is-frozen,
+.is-thawing {
+  transition: filter 500ms var(--ff-ease-out);
+}
+.is-frozen {
+  filter: saturate(0.35) brightness(1.05);
+}
+.ff-frost {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.ff-frost__edge {
+  position: absolute;
+  background: linear-gradient(var(--dir), color-mix(in srgb, var(--ff-fx-3, #bae6fd) 70%, transparent), transparent);
+  opacity: 0.55;
+}
+.ff-frost__edge--top {
+  --dir: 180deg;
+  inset: 0 0 auto 0;
+  height: 22%;
+  transform-origin: 50% 0;
+}
+.ff-frost__edge--bottom {
+  --dir: 0deg;
+  inset: auto 0 0 0;
+  height: 22%;
+  transform-origin: 50% 100%;
+}
+.ff-frost__edge--left {
+  --dir: 90deg;
+  inset: 0 auto 0 0;
+  width: 18%;
+  transform-origin: 0 50%;
+}
+.ff-frost__edge--right {
+  --dir: 270deg;
+  inset: 0 0 0 auto;
+  width: 18%;
+  transform-origin: 100% 50%;
+}
+.ff-frost--frozen .ff-frost__edge--top,
+.ff-frost--frozen .ff-frost__edge--bottom {
+  animation: ff-frost-y 500ms var(--ff-ease-out) both;
+}
+.ff-frost--frozen .ff-frost__edge--left,
+.ff-frost--frozen .ff-frost__edge--right {
+  animation: ff-frost-x 500ms var(--ff-ease-out) both;
+}
+.ff-frost--thawing .ff-frost__edge {
+  animation: ff-fade-out 500ms var(--ff-ease-out) both;
+}
+.ff-frost__drip {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 14px;
+  border-radius: 0 0 6px 6px;
+  background: var(--ff-fx-3, #bae6fd);
+  animation: ff-drip 500ms ease-in both;
+}
+@keyframes ff-frost-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes ff-frost-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ff-fade-out {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ff-drip {
+  from {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-hole,
+  .ff-frost__edge,
+  .ff-frost__drip {
+    animation: none;
+  }
+  .is-frozen,
+  .is-thawing {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .ff-hole,
+:root[data-effects='off'] .ff-frost__edge,
+:root[data-effects='off'] .ff-frost__drip {
+  animation: none;
+}
+:root[data-effects='off'] .is-frozen,
+:root[data-effects='off'] .is-thawing {
+  transition: none;
+}

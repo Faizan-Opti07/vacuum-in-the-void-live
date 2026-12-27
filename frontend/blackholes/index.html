@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Holes | Vacuum in the Void</title>
+  <meta name="description" content="Standalone showcase of the black hole visuals from the VoidLink login page and app.">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/blackholes.css">
+  <link rel="stylesheet" href="css/showcase.css">
+</head>
+<body data-theme="grey">
+
+  <!-- 1. BINARY BLACK HOLE (login page canvas): main singularity + orbiting micro black hole -->
+  <section class="hero" id="binary">
+    <canvas id="blackhole-canvas"></canvas>
+
+    <div id="theme-switcher-mount"></div>
+
+    <div class="hero-copy">
+      <div class="hero-kicker">Binary Singularity Matrix // Dual Black Hole Core</div>
+      <h1 class="hero-title">VACUUM IN THE VOID</h1>
+      <div class="hero-sub">VoidLink • Black Hole Collection</div>
+    </div>
+
+    <div class="hero-hint">Move your mouse to bend the disk • Scroll for more</div>
+  </section>
+
+  <!-- 2. BRAND ICON (login lockup + app nav logo) -->
+  <section class="section" id="icon">
+    <div class="section-head">
+      <span class="section-tag">02 // Brand singularity</span>
+      <h2>Vibrating black hole icon</h2>
+      <p>The logo from the login panel and the app navigation. It vibrates, breathes and recolours with the theme. Click it to send a gravitational pulse.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-label"><span>Login lockup</span><span>click to pulse</span></div>
+        <div class="brand-lockup" id="login-brand-blackhole" title="Interactive Vibrating Singularity Core • Click to Pulse Gravitational Wave">
+          <div class="shiny-blackhole-icon-wrap">
+            <div class="shiny-blackhole-vibrating">
+              <span class="shiny-blackhole-corona"></span>
+              <div class="shiny-horizon-void">
+                <span class="shiny-singularity-core"></span>
+              </div>
+              <span class="shiny-photon-pulse"></span>
+            </div>
+          </div>
+          <div>
+            <span class="name">VOIDLINK</span>
+            <span class="tag">ConnecFriend • Social Hub</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center;">
+        <div class="panel-label"><span>Enlarged</span><span>2.6×</span></div>
+        <div class="icon-large">
+          <div class="shiny-blackhole-icon-wrap">
+            <div class="shiny-blackhole-vibrating">
+              <span class="shiny-blackhole-corona"></span>
+              <div class="shiny-horizon-void">
+                <span class="shiny-singularity-core"></span>
+              </div>
+              <span class="shiny-photon-pulse"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ORBITAL STAGE (inside the app) -->
+  <section class="section" id="stage">
+    <div class="section-head">
+      <span class="section-tag">03 // Event horizon</span>
+      <h2>Orbital stage with space station</h2>
+      <p>Accretion flow spinning around the event horizon, orbit rings, drifting stars and a station in orbit. Use <b>Expand view</b> for the full-screen focus mode with its theme quickbar.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">
+        <span>Station Alpha radar</span>
+        <button class="ghost-btn" id="toggle-ambient-focus" type="button">Expand view</button>
+      </div>
+      <div class="blackhole-stage" aria-label="Animated black hole illustration with orbiting satellite">
+        <div class="star-drift star-drift-one"></div>
+        <div class="star-drift star-drift-two"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="accretion accretion-back"></div>
+        <div class="event-horizon"><div class="horizon-core"></div></div>
+        <div class="accretion accretion-front"></div>
+        <div class="void-station void-station-entry">
+          <span class="station-orbit"></span>
+          <span class="station-solar station-solar-a"></span>
+          <span class="station-module station-module-a"></span>
+          <span class="station-core"></span>
+          <span class="station-module station-module-b"></span>
+          <span class="station-solar station-solar-b"></span>
+          <span class="station-light"></span>
+        </div>
+        <div class="hole-caption">
+          <span>EVENT HORIZON</span><i></i><span>STATION ALPHA IN ORBIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MINI HUD CARD (feed sidebar) -->
+  <section class="section" id="mini">
+    <div class="section-head">
+      <span class="section-tag">04 // Compact HUD</span>
+      <h2>Mini black hole card</h2>
+      <p>The scaled-down version used in the feed sidebar.</p>
+    </div>
+
+    <div class="panel" style="max-width: 420px;">
+      <div class="mini-blackhole-stage-wrapper">
+        <div class="blackhole-stage">
+          <div class="star-drift star-drift-one"></div>
+          <div class="star-drift star-drift-two"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="accretion accretion-back"></div>
+          <div class="event-horizon"><div class="horizon-core"></div></div>
+          <div class="accretion accretion-front"></div>
+          <div class="void-station void-station-app">
+            <span class="station-orbit"></span>
+            <span class="station-solar station-solar-a"></span>
+            <span class="station-module station-module-a"></span>
+            <span class="station-core"></span>
+            <span class="station-module station-module-b"></span>
+            <span class="station-solar station-solar-b"></span>
+            <span class="station-light"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>VACUUM IN THE VOID • BLACK HOLE COLLECTION • ROLL NO 241941</footer>
+
+  <!-- Order matters: themes.js defines THEMES_CONFIG used by stage.js -->
+  <script src="js/themes.js"></script>
+  <script src="js/binary-blackhole.js"></script>
+  <script src="js/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vacuum in the Void · NetPathSim</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.wrap { display: grid; grid-template-columns: 400px 1fr; height: calc(900px - 52px); }
+
+/* task panel */
+.tasks { border-right: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; }
+.lab-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.crumb { font: 12px var(--mono); color: var(--text-3); }
+.crumb b { color: var(--text-2); font-weight: 500; }
+.lab-head h1 { font-size: 18px; font-weight: 600; margin: 6px 0 8px; }
+.lab-head .row { display: flex; gap: 8px; align-items: center; }
+.lab-head .row .r { margin-left: auto; font: 12px var(--mono); color: var(--text-3); }
+.tabs { display: flex; gap: 18px; padding: 0 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.tabs span { padding: 10px 0; color: var(--text-3); }
+.tabs span.on { color: var(--text); box-shadow: inset 0 -2px 0 var(--amber); }
+.tlist { overflow: hidden; flex: 1; padding: 6px 0; }
+.task { border-bottom: 1px solid var(--line); }
+.task .th { display: flex; align-items: center; gap: 10px; padding: 11px 20px; font-size: 13.5px; }
+.task .th .st { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; flex: none; }
+.task.done .th .st { background: var(--green); border-color: var(--green); }
+.task.done .th { color: var(--text-2); }
+.task .th .k { font: 12px var(--mono); color: var(--text-3); width: 44px; }
+.task.open .th .st { border-color: var(--amber); }
+.task.open .th { color: var(--text); font-weight: 500; }
+.task .bd { padding: 0 20px 16px 48px; font-size: 13px; color: var(--text-2); }
+.task .bd p { margin-bottom: 10px; }
+.task .bd code { font: 12px var(--mono); background: var(--panel-2); padding: 1px 5px; border-radius: 3px; color: var(--text); }
+.q { margin-top: 12px; }
+.q label { font-size: 12.5px; color: var(--text); display: block; margin-bottom: 6px; }
+.q .in { display: flex; gap: 6px; }
+.q .in div { flex: 1; height: 32px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg); padding: 0 10px; display: flex; align-items: center; font: 12.5px var(--mono); color: var(--text-3); }
+.q .in div.ok { border-color: #245c3c; color: var(--green); }
+.hint { margin-top: 12px; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+
+/* workspace */
+.ws { display: grid; grid-template-rows: 44px 1fr 210px; min-width: 0; }
+.tool { display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.tool .tb { height: 28px; padding: 0 9px; display: flex; align-items: center; gap: 6px; border-radius: 5px; color: var(--text-2); font-size: 12.5px; }
+.tool .tb.on { background: var(--panel-2); color: var(--text); }
+.tool .sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
+.tool .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.sel { height: 28px; border: 1px solid var(--line-2); border-radius: 5px; padding: 0 9px; display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--text-2); }
+
+.stage { position: relative; display: grid; grid-template-columns: 1fr 290px; min-height: 0; }
+.canvas { position: relative; background-color: #0c1015; background-image: radial-gradient(#1c232d 1px, transparent 1px); background-size: 18px 18px; overflow: hidden; }
+.canvas svg.map { position: absolute; inset: 0; }
+.legend { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 14px; font: 11px var(--mono); color: var(--text-3); background: rgba(14,18,23,.9); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); font: 13px var(--mono); color: var(--text-2); }
+.zoom span { width: 28px; height: 26px; display: grid; place-items: center; }
+.zoom span + span { border-top: 1px solid var(--line); }
+
+/* inspector */
+.insp { border-left: 1px solid var(--line); background: var(--bg-2); overflow: hidden; }
+.insp .hd { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); }
+.insp .hd .n { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.insp .hd .ip { font: 12px var(--mono); color: var(--text-3); margin-top: 3px; }
+.insp .blk { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.insp h6 { font: 600 10.5px var(--mono); letter-spacing: .8px; color: var(--text-3); margin-bottom: 8px; display: flex; justify-content: space-between; }
+.insp h6 a { color: var(--amber); font-weight: 500; letter-spacing: 0; }
+table.rules { width: 100%; border-collapse: collapse; font: 11.5px var(--mono); }
+table.rules th { text-align: left; color: var(--text-3); font-weight: 500; padding: 4px 4px; border-bottom: 1px solid var(--line); }
+table.rules td { padding: 6px 4px; color: var(--text-2); border-bottom: 1px solid var(--line); }
+table.rules tr.hit td { background: rgba(61,214,140,.07); }
+.act-a { color: var(--green) !important; } .act-d { color: var(--red) !important; }
+.svc { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--text-2); padding: 3px 0; }
+.cve { margin-top: 8px; border: 1px solid #5e2a2e; background: var(--red-dim); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+.cve b { font: 600 12px var(--mono); color: var(--red); }
+
+/* console */
+.console { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 300px; background: var(--bg-2); }
+.log { padding: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.log .lt { display: flex; gap: 16px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.log .lt span { padding: 8px 0; color: var(--text-3); }
+.log .lt span.on { color: var(--text); box-shadow: inset 0 -2px 0 var(--amber); }
+.log pre { font: 12px/1.7 var(--mono); color: var(--text-2); padding: 8px 14px; white-space: pre; overflow: hidden; }
+.log pre .t { color: var(--text-3); } .log pre .g { color: var(--green); } .log pre .r { color: var(--red); } .log pre .y { color: var(--amber); } .log pre .w { color: var(--text); }
+.score { padding: 14px 16px; }
+.score .big { display: flex; align-items: baseline; gap: 6px; }
+.score .big b { font: 600 34px var(--mono); color: var(--amber); }
+.score .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin: 8px 0 4px; }
+.score .fix { margin-top: 12px; font-size: 12px; color: var(--text-2); border-left: 2px solid var(--amber); padding-left: 10px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#f5b83d" stroke-width="2.4"/><circle cx="14.2" cy="10" r="4.2" fill="#f5b83d"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="hex" viewBox="0 0 24 24"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/></symbol>
+  <symbol id="fire" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.5 0-4-3-6-4-9.5-2 1.5-3 3.5-3 5.5-1-1-1.5-2-1.5-3.5C7.5 10 5 12.5 5 15.5 5 19.3 8 22 12 22z"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="split" viewBox="0 0 24 24"><path d="M12 3v18M4 7h5M4 12h5M4 17h5M15 7h5M15 12h5M15 17h5"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="srv" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg class="logo"><use href="#logo"/></svg>vacuum<span style="color:var(--amber)">/</span>void <small>v0.3-beta</small></div>
+  <nav class="nav"><a>Dashboard</a><a>Learn</a><a class="on">Labs</a><a>Cases</a><a>Leaderboard</a></nav>
+  <div class="search"><svg class="i"><use href="#search"/></svg>Search modules, labs, CVEs<kbd>/</kbd></div>
+  <div class="chip-stat"><svg class="i" style="color:var(--amber)"><use href="#hex"/></svg><b>650</b></div>
+  <div class="chip-stat"><svg class="i" style="color:#ff8a4c"><use href="#fire"/></svg><b>7</b></div>
+  <svg class="i" style="color:var(--text-2)"><use href="#bell"/></svg>
+  <div class="avatar">MF</div>
+</header>
+
+<div class="wrap">
+  <section class="tasks">
+    <div class="lab-head">
+      <div class="crumb">Labs / Level 2 / <b>Firewall Engineering</b></div>
+      <h1>Build a DMZ for NovaTech</h1>
+      <div class="row"><span class="tag med">Medium</span><span class="tag">Stage 2</span><span class="tag">45 min</span><span class="r">3/5 tasks</span></div>
+    </div>
+    <div class="tabs"><span class="on">Tasks</span><span>Notes</span><span>Mentor</span><span>Discussion (38)</span></div>
+    <div class="tlist">
+      <div class="task done"><div class="th"><span class="st"><svg class="i" style="width:11px;height:11px;color:#0e1217;stroke-width:3"><use href="#check"/></svg></span><span class="k">Task 1</span>Drop the web server into its own zone</div></div>
+      <div class="task done"><div class="th"><span class="st"><svg class="i" style="width:11px;height:11px;color:#0e1217;stroke-width:3"><use href="#check"/></svg></span><span class="k">Task 2</span>Allow HTTPS from the internet</div></div>
+      <div class="task done"><div class="th"><span class="st"><svg class="i" style="width:11px;height:11px;color:#0e1217;stroke-width:3"><use href="#check"/></svg></span><span class="k">Task 3</span>Stop the DMZ talking to the database</div></div>
+      <div class="task open">
+        <div class="th"><span class="st"></span><span class="k">Task 4</span>Run the attack and read the result<svg class="i" style="margin-left:auto;color:var(--text-3)"><use href="#chev"/></svg></div>
+        <div class="bd">
+          <p>Hit <code>Run attack</code> with the attacker at <code>203.0.113.9</code>. The engine checks three things for every hop: can the packet <b style="color:var(--text);font-weight:500">reach</b> the host, is the service <b style="color:var(--text);font-weight:500">vulnerable</b>, and can the exploit actually <b style="color:var(--text);font-weight:500">run</b>.</p>
+          <p>Your rules held the database. The web portal didn't.</p>
+          <div class="q"><label>Which rule stopped the pivot to <span class="mono">db-01</span>?</label>
+            <div class="in"><div class="ok">#2</div><button class="btn" style="border-color:#245c3c;color:var(--green)">Correct</button></div></div>
+          <div class="q"><label>Which CVE let the attacker onto <span class="mono">web-01</span>?</label>
+            <div class="in"><div>CVE-____-_____</div><button class="btn">Submit</button></div></div>
+          <div class="hint"><svg class="i" style="width:14px;height:14px"><use href="#bulb"/></svg>Stuck? Ask the mentor for a nudge (free) or unlock the hint for 25 tokens.</div>
+        </div>
+      </div>
+      <div class="task"><div class="th"><span class="st"></span><span class="k">Task 5</span>Get your posture score above 85</div></div>
+    </div>
+  </section>
+
+  <section class="ws">
+    <div class="tool">
+      <span class="tb on"><svg class="i"><use href="#cursor"/></svg>Select</span>
+      <span class="tb"><svg class="i"><use href="#link"/></svg>Link</span>
+      <span class="tb"><svg class="i"><use href="#box"/></svg>Zone</span>
+      <span class="tb"><svg class="i"><use href="#plus"/></svg>Device</span>
+      <span class="sep"></span>
+      <span class="tb"><svg class="i"><use href="#undo"/></svg></span>
+      <span class="tb"><svg class="i"><use href="#split"/></svg>What-if</span>
+      <div class="right">
+        <span class="sel">algo: BFS<svg class="i" style="width:12px;height:12px"><use href="#chev"/></svg></span>
+        <span class="sel">from: attacker<svg class="i" style="width:12px;height:12px"><use href="#chev"/></svg></span>
+        <span class="dim mono" style="font-size:11.5px">saved 2m ago</span>
+        <button class="btn danger" style="height:28px"><svg class="i" style="width:11px;height:11px;fill:currentColor"><use href="#play"/></svg>Run attack</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="canvas">
+        <svg class="map" viewBox="0 0 750 444" width="100%" height="100%" font-family="IBM Plex Mono">
+          <defs>
+            <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f2545b"/></marker>
+          </defs>
+          <!-- zones -->
+          <rect x="24" y="30" width="150" height="380" rx="8" fill="#f2545b" fill-opacity=".035" stroke="#4a2427" stroke-dasharray="5 5"/>
+          <text x="36" y="50" font-size="10.5" fill="#9b4a50">internet</text>
+          <rect x="350" y="30" width="200" height="170" rx="8" fill="#f5b83d" fill-opacity=".035" stroke="#4d3d1a" stroke-dasharray="5 5"/>
+          <text x="362" y="50" font-size="10.5" fill="#a07a2c">dmz · 10.0.1.0/24</text>
+          <rect x="350" y="232" width="380" height="178" rx="8" fill="#3dd68c" fill-opacity=".03" stroke="#1f4a33" stroke-dasharray="5 5"/>
+          <text x="362" y="252" font-size="10.5" fill="#3f8a63">lan · 10.0.2.0/24</text>
+
+          <!-- links -->
+          <g stroke="#2e3845" stroke-width="2" fill="none">
+            <path d="M262 222 L 300 222 L 300 320 L 400 320"/>
+            <path d="M470 320 L 586 320"/>
+            <path d="M634 320 L 658 320"/>
+          </g>
+          <path d="M122 222 L 214 222" stroke="#f2545b" stroke-width="2.2" marker-end="url(#ah)"/>
+          <path d="M262 222 L 300 222 L 300 115 L 404 115" stroke="#f2545b" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+          <path d="M457 108 L 610 108 L 610 216" stroke="#f2545b" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <path d="M610 226 L 610 292" stroke="#3dd68c" stroke-width="1.5" fill="none" stroke-dasharray="2 4" opacity=".5"/>
+          <!-- block point -->
+          <g transform="translate(610 216)"><circle r="10" fill="#0c1015" stroke="#3dd68c" stroke-width="1.8"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#3dd68c" stroke-width="2"/></g>
+          <rect x="626" y="207" width="80" height="18" rx="3" fill="#13321f"/><text x="633" y="220" font-size="10.5" fill="#3dd68c">DROP rule #2</text>
+          <text x="520" y="100" font-size="10" fill="#9b4a50">pivot → tcp/3306</text>
+          <text x="140" y="214" font-size="10" fill="#9b4a50">tcp/443</text>
+
+          <!-- attacker -->
+          <g transform="translate(98 222)">
+            <rect x="-26" y="-24" width="52" height="48" rx="8" fill="#1a1013" stroke="#f2545b" stroke-width="1.5"/>
+            <circle cy="-6" r="7" fill="none" stroke="#f2545b" stroke-width="1.6"/><path d="M-11 12 a11 9 0 0 1 22 0" fill="none" stroke="#f2545b" stroke-width="1.6"/>
+            <text y="42" text-anchor="middle" font-size="11.5" fill="#e6e9ee">attacker</text>
+            <text y="56" text-anchor="middle" font-size="10" fill="#6b7685">203.0.113.9</text>
+          </g>
+          <!-- firewall -->
+          <g transform="translate(238 222)">
+            <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#161c24" stroke="#f5b83d" stroke-width="1.5"/>
+            <g stroke="#f5b83d" stroke-width="1.4" fill="none"><rect x="-13" y="-11" width="26" height="22"/><path d="M-13 -4h26M-13 4h26M0 -11v7M-6 -4v8M6 -4v8M0 4v7"/></g>
+            <text y="42" text-anchor="middle" font-size="11.5" fill="#e6e9ee">fw-edge</text>
+            <text y="56" text-anchor="middle" font-size="10" fill="#6b7685">4 rules</text>
+          </g>
+          <!-- web -->
+          <g transform="translate(430 115)">
+            <rect x="-26" y="-26" width="52" height="52" rx="8" fill="#2a1316" stroke="#f2545b" stroke-width="2"/>
+            <g stroke="#f2545b" stroke-width="1.5" fill="none"><rect x="-13" y="-14" width="26" height="11" rx="1.5"/><rect x="-13" y="3" width="26" height="11" rx="1.5"/></g>
+            <circle cx="-7" cy="-8.5" r="1.4" fill="#f2545b"/><circle cx="-7" cy="8.5" r="1.4" fill="#f2545b"/>
+            <text y="44" text-anchor="middle" font-size="11.5" fill="#e6e9ee">web-01</text>
+            <text y="58" text-anchor="middle" font-size="10" fill="#f2545b">compromised</text>
+            <circle cx="24" cy="-24" r="8" fill="#f2545b"/><text x="24" y="-20.5" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1013">!</text>
+          </g>
+          <!-- switch -->
+          <g transform="translate(435 320)">
+            <rect x="-34" y="-14" width="68" height="28" rx="6" fill="#161c24" stroke="#3a4757" stroke-width="1.5"/>
+            <g fill="#3a4757"><rect x="-24" y="-3" width="6" height="6"/><rect x="-14" y="-3" width="6" height="6"/><rect x="-4" y="-3" width="6" height="6"/><rect x="6" y="-3" width="6" height="6"/><rect x="16" y="-3" width="6" height="6"/></g>
+            <text y="32" text-anchor="middle" font-size="11.5" fill="#a3acb9">sw-core</text>
+          </g>
+          <!-- db -->
+          <g transform="translate(610 320)">
+            <rect x="-24" y="-26" width="48" height="52" rx="8" fill="#10221a" stroke="#3dd68c" stroke-width="1.5"/>
+            <g stroke="#3dd68c" stroke-width="1.5" fill="none"><ellipse cy="-10" rx="11" ry="4"/><path d="M-11 -10v20c0 2.2 5 4 11 4s11-1.8 11-4v-20M-11 0c0 2.2 5 4 11 4s11-1.8 11-4"/></g>
+            <text y="44" text-anchor="middle" font-size="11.5" fill="#e6e9ee">db-01</text>
+            <text y="58" text-anchor="middle" font-size="10" fill="#3dd68c">secure</text>
+          </g>
+          <!-- admin pc -->
+          <g transform="translate(680 320)">
+            <rect x="-22" y="-22" width="44" height="44" rx="8" fill="#161c24" stroke="#3a4757" stroke-width="1.5"/>
+            <g stroke="#a3acb9" stroke-width="1.5" fill="none"><rect x="-11" y="-10" width="22" height="14" rx="1.5"/><path d="M-5 9h10M0 4v5"/></g>
+            <text y="40" text-anchor="middle" font-size="11.5" fill="#a3acb9">admin-pc</text>
+          </g>
+        </svg>
+        <div class="legend"><span><i style="background:#f2545b"></i>attack path</span><span><i style="background:#3dd68c"></i>blocked</span><span><i style="background:#2e3845"></i>link</span></div>
+        <div class="zoom"><span>+</span><span>−</span><span style="font-size:10px">fit</span></div>
+      </div>
+
+      <div class="insp">
+        <div class="hd">
+          <div class="n"><svg class="i" style="color:var(--amber)"><use href="#srv"/></svg>fw-edge <span class="tag" style="margin-left:auto">firewall</span></div>
+          <div class="ip">eth0 203.0.113.1 · eth1 10.0.1.1 · eth2 10.0.2.1</div>
+        </div>
+        <div class="blk">
+          <h6>RULES · FIRST MATCH WINS <a>+ add</a></h6>
+          <table class="rules">
+            <tr><th>#</th><th>src</th><th>dst</th><th>port</th><th>act</th></tr>
+            <tr class="hit"><td>1</td><td>any</td><td>10.0.1.5</td><td>443</td><td class="act-a">allow</td></tr>
+            <tr><td>2</td><td>10.0.1.0/24</td><td>10.0.2.0/24</td><td>any</td><td class="act-d">deny</td></tr>
+            <tr><td>3</td><td>any</td><td>any</td><td>22</td><td class="act-d">deny</td></tr>
+            <tr><td class="dim">*</td><td class="dim">any</td><td class="dim">any</td><td class="dim">any</td><td class="act-d">deny</td></tr>
+          </table>
+        </div>
+        <div class="blk">
+          <h6>LAST HIT · web-01</h6>
+          <div class="svc"><span>:443 httpd</span><span>Apache 2.4.49</span></div>
+          <div class="svc"><span>:22 sshd</span><span>OpenSSH 8.2</span></div>
+          <div class="cve"><b>CVE-2021-41773</b> <span class="dim">· 7.5 high</span><div class="muted" style="margin-top:3px">Path traversal + RCE in Apache 2.4.49 when cgi is enabled.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="log">
+        <div class="lt"><span class="on">Simulation log</span><span>Packets (14)</span><span>What-if diff</span></div>
+<pre><span class="t">21:04:11</span> <span class="w">run #7</span>  algo=bfs  src=attacker  targets=all
+<span class="t">21:04:11</span> hop 1  attacker → fw-edge → web-01:443   reach <span class="g">ok</span>   <span class="dim">rule #1 allow</span>
+<span class="t">21:04:11</span>        web-01  Apache 2.4.49                vuln  <span class="g">ok</span>   <span class="dim">CVE-2021-41773</span>
+<span class="t">21:04:11</span>        web-01  cgi enabled, no WAF           exec  <span class="g">ok</span>   <span class="r">→ compromised</span>
+<span class="t">21:04:12</span> hop 2  web-01 → fw-edge → db-01:3306     reach <span class="r">no</span>   <span class="dim">rule #2 deny</span>
+<span class="t">21:04:12</span> hop 2  web-01 → fw-edge → admin-pc:22   reach <span class="r">no</span>   <span class="dim">rule #2 deny</span>
+<span class="t">21:04:12</span> <span class="y">done</span>  1 host compromised · 0 pivots · 2 blocked</pre>
+      </div>
+      <div class="score">
+        <h6 class="mono dim" style="font-size:10.5px;letter-spacing:.8px;font-weight:600">POSTURE SCORE</h6>
+        <div class="big"><b>68</b><span class="dim mono">/ 100</span><span class="mono" style="margin-left:auto;font-size:12px;color:var(--green)">+22 vs run #6</span></div>
+        <div class="row"><span>Protection</span><span class="mono">61</span></div>
+        <div class="bar"><i style="width:61%"></i></div>
+        <div class="row"><span>Availability</span><span class="mono">92</span></div>
+        <div class="bar"><i style="width:92%;background:var(--green)"></i></div>
+        <div class="fix">Patch web-01 to Apache 2.4.51, or turn off cgi. Either one ends the attack at hop 1.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</body></html>

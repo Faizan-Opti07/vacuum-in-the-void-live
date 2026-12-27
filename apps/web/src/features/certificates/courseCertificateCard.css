@@ -1,0 +1,2 @@
+.course-certificate-card .certificate-sky { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(.82) contrast(1.42) brightness(1.18); }
+.course-certificate-card .lab-card-tags { min-height: 20px; }

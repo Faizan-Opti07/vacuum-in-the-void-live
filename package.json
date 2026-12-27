@@ -1,0 +1,27 @@
+{
+  "name": "vacuum-in-the-void",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev --workspace=@vacuum/web",
+    "dev:backend": "npm run dev --prefix backend/server",
+    "dev:balanced": "npm run cluster --prefix backend/server",
+    "redis": "docker compose -f backend/docker-compose.yml up -d redis",
+    "experts": "npm run db:experts --prefix backend/server",
+    "proof": "npm run proof --prefix backend/server",
+    "setup": "npm install --prefix backend/server && npm run db:setup --prefix backend/server",
+    "dev:api": "npm run dev --workspace=@vacuum/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "start": "npm run start --workspace=@vacuum/api"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

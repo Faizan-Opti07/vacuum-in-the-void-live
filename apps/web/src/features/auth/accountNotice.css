@@ -1,0 +1,9 @@
+.account-notice { margin: 0; padding: 24px 26px; color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+.account-notice h2 { margin: 0 0 6px; color: var(--text); font-size: 18px; }
+.account-notice p { max-width: 62ch; margin: 0; }
+.account-notice > div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* A sentence about the result of a button, next to it. */
+.action-error, .action-done { margin: 0; font-size: 14px; line-height: 1.5; }
+.action-error { color: var(--red-ink); }
+.action-done { color: var(--green-ink); }

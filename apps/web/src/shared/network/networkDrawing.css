@@ -1,0 +1,54 @@
+/* The table with devices, cables and travelling packets, and the buttons above it. */
+.lan-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.lan-modes, .lan-palette, .lan-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.lan-files { margin-left: auto; }
+.lan-tools button { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+.lan-tools button:hover { border-color: var(--line-strong); color: var(--text); }
+.lan-modes button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.lan-palette button { cursor: grab; }
+.lan-palette svg { color: var(--cyan); }
+.lan-files button { background: transparent; }
+
+.lan-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(var(--line) 1px, transparent 1.4px) 0 0 / 20px 20px, var(--inset); }
+.lan-table svg { display: block; width: 100%; min-width: 500px; height: auto; }
+.lan-floor { fill: transparent; }
+.lan-device { --device: var(--cyan); cursor: grab; outline: none; }
+.lan-device:active { cursor: grabbing; }
+.cabling .lan-device { cursor: crosshair; }
+.lan-halo { fill: transparent; stroke: transparent; stroke-width: 1.6; stroke-dasharray: 5 5; }
+.lan-device:hover .lan-halo { fill: color-mix(in srgb, var(--cyan) 7%, transparent); }
+.lan-device.selected .lan-halo { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); }
+.lan-device.from .lan-halo { fill: color-mix(in srgb, var(--orange) 14%, transparent); stroke: var(--orange); }
+.lan-device:focus-visible .lan-halo { stroke: var(--text); stroke-dasharray: none; }
+.lan-body { fill: color-mix(in srgb, var(--device) 38%, var(--panel-3)); stroke: var(--device); stroke-width: 1.4; }
+.lan-side { fill: color-mix(in srgb, var(--device) 20%, var(--panel-3)); stroke: var(--device); stroke-width: 1.4; stroke-linejoin: round; }
+.lan-screen { fill: var(--deep); }
+.lan-ink { fill: none; stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lan-port { fill: var(--deep); }
+.lan-led { fill: var(--green); }
+.lan-device text { fill: var(--text); font: 600 13px 'DM Sans'; text-anchor: middle; paint-order: stroke; stroke: var(--inset); stroke-width: 4px; user-select: none; }
+.lan-device .lan-ip { fill: var(--text-soft); font: 11px 'Space Mono'; }
+.lan-device.tone-red { --device: var(--red); }
+.lan-device.tone-orange { --device: var(--orange); }
+.lan-device.tone-green { --device: var(--green); }
+.lan-device .lan-mark { fill: color-mix(in srgb, var(--device) 60%, var(--text)); font-size: 12px; }
+.lan-cable { cursor: pointer; outline: none; }
+.lan-cable path { stroke: color-mix(in srgb, var(--text-soft) 75%, transparent); stroke-width: 2.6; }
+.lan-cable .lan-reach { stroke: transparent; stroke-width: 18; }
+.lan-cable:hover path:not(.lan-reach), .lan-cable:focus-visible path:not(.lan-reach) { stroke: var(--text); }
+.lan-cable.lit path:not(.lan-reach) { stroke: var(--orange); stroke-width: 3.6; }
+.lan-cable.selected path:not(.lan-reach) { stroke: var(--accent); stroke-width: 3.6; }
+.lan-lamp { fill: var(--green); stroke: var(--inset); stroke-width: 1.5; animation: lan-lamp 1.7s ease-in-out infinite; }
+@keyframes lan-lamp { 50% { opacity: .45; } }
+.lan-packet { pointer-events: none; }
+.lan-packet rect { fill: var(--accent); stroke: var(--deep); stroke-width: 1.4; }
+.lan-packet path { fill: none; stroke: var(--on-accent); stroke-width: 1.8; stroke-linejoin: round; }
+.lan-lost { pointer-events: none; animation: stop-in .2s ease backwards; }
+.lan-lost circle { fill: var(--red); }
+.lan-lost path { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.lan-notice { margin: 0; color: var(--text-soft); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .lan-files { margin-left: 0; }
+  .lan-tools button { height: 40px; }
+}

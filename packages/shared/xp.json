@@ -1,0 +1,42 @@
+{
+  "labs": {
+    "linux-fundamentals": 300,
+    "linux-mastery": 550,
+    "linux-privilege-escalation": 700,
+    "pentest-foundations": 400,
+    "network-enumeration": 320,
+    "web-pentest": 600,
+    "metasploitable-2": 650,
+    "active-directory-basics": 620,
+    "soc-fundamentals": 380,
+    "siem-log-analysis": 560,
+    "threat-hunting": 780,
+    "incident-response": 820,
+    "digital-forensics-fundamentals": 420,
+    "memory-forensics": 760,
+    "network-forensics": 610,
+    "lan-builder": 320,
+    "build-a-dmz": 250,
+    "live-firewall": 480,
+    "subnetting-lab": 280,
+    "owasp-top-ten": 680,
+    "cloud-security-basics": 590,
+    "malware-triage": 640,
+    "phishing-analysis": 340,
+    "cryptography-basics": 360,
+    "secure-coding": 520
+  },
+  "lessons": {
+    "computer-basics": 60,
+    "networking": 60,
+    "linux-essentials": 60,
+    "security-basics": 60,
+    "web-architecture": 60,
+    "security-tooling": 60
+  },
+  "cases": {
+    "midnight-breach": 400,
+    "invoice-swap": 350,
+    "quiet-leaver": 450
+  }
+}

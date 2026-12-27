@@ -1,0 +1,87 @@
+/* The team room beside a lab: members, invite, call and chat. */
+.team-card { display: flex; flex-direction: column; overflow: hidden; }
+.team-card > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+.team-card > header > div { display: flex; align-items: center; gap: 8px; }
+.team-card h2 { margin: 0; font-size: 14px; }
+.team-alone { padding: 14px 15px 16px; }
+.team-alone p { margin: 0 0 12px; color: var(--text-soft); font-size: 13px; line-height: 1.5; }
+.team-card .team-problem { margin: 8px 15px; padding: 8px 10px; border-radius: 8px; background: var(--red-bg); color: var(--red-ink); font-size: 12.5px; line-height: 1.45; }
+.team-alone .team-problem { margin: 0 0 10px; }
+.team-call .team-problem { margin: 9px 0 0; }
+
+.team-members { display: grid; gap: 9px; margin: 0; padding: 12px 15px; list-style: none; }
+.team-members li { display: flex; align-items: flex-start; gap: 9px; }
+.team-members i { flex: none; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; background: var(--muted); }
+.team-members i.online { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
+.team-members div { min-width: 0; }
+.team-members b { display: flex; align-items: center; gap: 5px; font-size: 13px; overflow-wrap: anywhere; }
+.team-members b svg { flex: none; color: var(--orange-ink); }
+.team-members small { color: var(--text-soft); font-size: 12px; }
+
+.team-invite { margin: 0 15px 12px; }
+.team-invite label, .team-invite p { display: block; margin: 0 0 6px; color: var(--text-soft); font-size: 12.5px; }
+.team-invite > div { display: flex; gap: 6px; }
+.team-invite input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--inset); color: var(--text); font: 12px 'Space Mono', monospace; }
+.team-invite > div .button { flex: none; height: 38px; padding: 0 12px; }
+.team-invite small { display: block; margin-top: 6px; color: var(--text-soft); font-size: 12px; }
+
+.team-call { padding: 0 15px 12px; }
+.team-call:empty { display: none; }
+.team-call-bar { display: flex; align-items: center; gap: 7px; }
+.team-call-bar > svg { flex: none; color: var(--accent-ink); }
+.team-call-bar > span { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; }
+.team-call-bar time { font-family: 'Space Mono', monospace; }
+.team-call-bar small { display: block; color: var(--text-soft); font-weight: 400; }
+.team-call-bar button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--panel-2); color: var(--text); cursor: pointer; }
+.team-call-bar button:disabled { opacity: .5; cursor: default; }
+.team-call-bar button.team-hang-up { border-color: transparent; background: #c8283c; color: #fff; }
+.team-ringing { padding: 13px; border: 1px solid var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 10%, var(--panel)); text-align: center; animation: team-ring 1.6s ease-in-out infinite; }
+.team-ringing > svg { color: var(--accent-ink); }
+.team-ringing p { margin: 6px 0 11px; font-size: 14px; }
+.team-ringing small { display: block; margin-top: 2px; color: var(--text-soft); font-size: 12px; }
+.team-ringing > div { display: flex; gap: 8px; }
+.team-ringing .button { flex: 1; padding: 0 8px; }
+@keyframes team-ring { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); } }
+.team-pictures { position: relative; overflow: hidden; border-radius: 11px; background: #05070a; }
+.team-pictures.open { aspect-ratio: 4 / 3; margin-bottom: 9px; }
+.team-pictures video { width: 100%; height: 100%; object-fit: cover; }
+.team-pictures video.team-own-picture { position: absolute; right: 8px; bottom: 8px; width: 34%; height: auto; aspect-ratio: 4 / 3; border: 2px solid rgba(255, 255, 255, .75); border-radius: 8px; transform: scaleX(-1); }
+.team-pictures > span { position: absolute; inset: 0 0 34%; display: grid; place-items: center; padding: 8px; color: #d5dae2; font-size: 12.5px; text-align: center; }
+.team-safety { margin-top: 9px; font-size: 12.5px; }
+.team-safety summary { display: flex; align-items: center; gap: 6px; color: var(--green-ink); cursor: pointer; }
+.team-safety code { display: block; margin: 8px 0; padding: 8px; border-radius: 8px; background: var(--inset); font: 700 14px/1.6 'Space Mono', monospace; text-align: center; white-space: pre-line; word-spacing: 4px; }
+.team-card .team-safety p { margin: 0 0 6px; padding: 0; border: 0; background: none; color: var(--text-soft); line-height: 1.45; }
+
+.team-chat { border-top: 1px solid var(--line); }
+.team-log { display: flex; flex-direction: column; gap: 6px; height: 190px; overflow-y: auto; padding: 11px 13px; overscroll-behavior: contain; }
+.team-log > p { margin: auto; color: var(--text-soft); font-size: 12.5px; text-align: center; }
+.team-log > div { align-self: flex-start; max-width: 88%; }
+.team-log > div:first-of-type { margin-top: auto; }
+.team-log > div b { display: block; margin: 3px 0 2px; color: var(--text-soft); font-size: 11.5px; }
+.team-log > div span { display: block; padding: 7px 10px; border-radius: 12px 12px 12px 4px; background: var(--panel-3); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; }
+.team-log > .mine { align-self: flex-end; }
+.team-log > .mine span { border-radius: 12px 12px 4px; background: var(--accent); color: var(--on-accent); }
+.team-chat form { display: flex; gap: 6px; padding: 9px 12px; border-top: 1px solid var(--line); }
+.team-chat input { flex: 1; min-width: 0; height: 38px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--inset); color: var(--text); font-size: 13.5px; }
+.team-chat form button { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 9px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.team-chat form button:disabled { background: var(--panel-3); color: var(--muted); cursor: default; }
+.team-card footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; padding: 6px 13px 9px; border-top: 1px solid var(--line); }
+.team-quiet { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 2px; border: 0; background: transparent; color: var(--text-soft); font-size: 12px; cursor: pointer; }
+.team-quiet:hover { color: var(--text); text-decoration: underline; }
+
+.team-dialog { width: min(420px, calc(100vw - 28px)); padding: 22px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); color: var(--text); }
+.team-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.team-dialog h2 { margin: 0 0 12px; font-size: 18px; }
+.team-dialog fieldset { display: grid; gap: 9px; margin: 0 0 14px; padding: 0; border: 0; }
+.team-dialog legend { margin-bottom: 9px; color: var(--text-soft); font-size: 13px; }
+.team-dialog label { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.45; }
+.team-dialog input { flex: none; margin-top: 3px; accent-color: var(--accent); }
+.team-dialog p { color: var(--text-soft); font-size: 13px; line-height: 1.5; }
+.team-dialog form > div { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* What the lab itself shows in a team room */
+.team-own-copy { margin: 0 0 10px; padding: 9px 12px; border-radius: 9px; background: var(--panel-2); color: var(--text-soft); font-size: 13px; line-height: 1.45; }
+.term-by { margin-right: 7px; padding: 1px 7px; border-radius: 6px; background: #1d4634; color: #d9fbe6; font-size: 11px; }
+@media (max-width: 1250px) { .room-sidebar .team-card { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .team-log { height: 130px; } .room-layout > .room-sidebar:has(.team-members) { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .team-ringing { animation: none; } }

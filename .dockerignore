@@ -1,0 +1,14 @@
+# Keep secrets, installed packages and unrelated folders out of the images.
+.git
+.claude
+docs
+frontend
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/keys
+**/.data
+**/*.log
+**/*.zip
+**/*.tsbuildinfo

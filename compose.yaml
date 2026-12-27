@@ -1,0 +1,75 @@
+# The whole app in Docker:  docker compose up -d --build   then open http://localhost:8088
+name: vacuum-void
+services:
+  web:
+    image: vacuum-void/web:local
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    ports: ["127.0.0.1:8088:80"]
+    depends_on:
+      api: { condition: service_healthy }
+      api2: { condition: service_healthy }
+      api3: { condition: service_healthy }
+    restart: unless-stopped
+
+  # Three copies of the backend behind the Nginx of the web container. They share PostgreSQL and Redis.
+  # The first one also creates the tables and the certificate keys, and hosts the team rooms.
+  api: &api
+    image: vacuum-void/api:local
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    command: ["sh", "-c", "node db/init.js && node -e \"require('./services/certificateSigner').publicKeyPem()\" && exec node server.js"]
+    env_file: backend/server/.env   # JWT_SECRET and the LLM_ settings for REKo
+    environment: &api-env           # these replace the values meant for running without Docker
+      NODE_ENV: production
+      PORT: "3001"
+      COPY_PORTS: "3001,3002,3003"  # so the Engine Room page knows about every copy
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/vitv_db
+      DB_SSL: "false"
+      REDIS_URL: redis://redis:6379
+      TRUST_PROXY: "1"              # the Nginx of the web container
+      WEBSITE_URL: http://localhost:8088
+      PUBLIC_BASE_URL: http://localhost:8088
+    volumes: ["keys:/app/keys"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget -qO- http://127.0.0.1:$$PORT/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api2: &copy
+    <<: *api
+    build: !reset null
+    pull_policy: never
+    command: ["node", "server.js"]
+    environment: { <<: *api-env, PORT: "3002" }
+    depends_on:
+      api: { condition: service_healthy }
+
+  api3:
+    <<: *copy
+    environment: { <<: *api-env, PORT: "3003" }
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: vitv_db
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "vitv_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save "" --appendonly no
+    restart: unless-stopped
+
+volumes:
+  dbdata:
+  keys:

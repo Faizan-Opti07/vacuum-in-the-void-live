@@ -1,0 +1,84 @@
+/* The colour themes. Names and menu order are in shared/theme/theme.ts. */
+
+/* Colour themes: same dark surfaces, different brand colours */
+:root[data-theme='grey'] { --accent: #c6c6d6; --accent-2: #a855f7; --on-accent: #14141c; }
+:root[data-theme='crimson'] { --accent: #ff7a8c; --accent-2: #b46bff; --on-accent: #1f0509; }
+:root[data-theme='lavender'] { --accent: #d3a4ff; --accent-2: #f472d0; --on-accent: #170824; }
+:root[data-theme='orange'] { --accent: #ff8b3d; --accent-2: #fbbf24; --on-accent: #1f0c00; }
+:root[data-theme='green'] { --accent: #34d399; --accent-2: #10b981; --on-accent: #02180f; }
+:root[data-theme='aqua'] { --accent: #3fdcf2; --accent-2: #5b8dff; --on-accent: #04161a; }
+:root[data-theme='gold'] { --accent: #fbc94a; --accent-2: #ff7d54; --on-accent: #1a1203; }
+:root[data-theme='sapphire'] { --accent: #7fb0ff; --accent-2: #38d6c4; --on-accent: #04101f; }
+:root[data-theme='cyber'] { --accent: #ff6bb8; --accent-2: #06b6d4; --on-accent: #240313; }
+
+/* Animated themes: their own surfaces, plus a backdrop and four colours for the moving scene */
+:root[data-theme='solar-flare'] {
+  --deep: #0b0203; --bg: #120405; --inset: #1b0807; --panel: #260d0b; --panel-2: #341410; --panel-3: #431c16; --line: #54271e; --line-strong: #7c4032;
+  --text: #fff4ea; --text-soft: #f0c8ae; --muted: #d0a28a;
+  --accent: #ff8a3d; --accent-2: #ffc247; --on-accent: #1f0800;
+  --green: #7ee2a0; --orange: #ffd166; --red: #ff8478; --cyan: #8ecbff; --violet: #d3b4ff;
+  --scene-1: #ffd166; --scene-2: #ff8a3d; --scene-3: #e63946; --scene-4: #fff1c2;
+  --backdrop: radial-gradient(ellipse 60% 40% at 84% 8%, rgba(255, 120, 40, .16), transparent 70%), radial-gradient(ellipse 80% 30% at 50% 110%, rgba(230, 57, 70, .2), transparent 70%), linear-gradient(#1c0707, #120405 60%, #0b0203);
+}
+:root[data-theme='black-hole'] {
+  --deep: #030207; --bg: #05030a; --inset: #0c0819; --panel: #140f28; --panel-2: #1d1638; --panel-3: #281f4a; --line: #362a5c; --line-strong: #5a4690;
+  --text: #f4f1ff; --text-soft: #cfc9e8; --muted: #a59dc8;
+  --accent: #ff9e3d; --accent-2: #8b5cf6; --on-accent: #1a0b00;
+  --green: #4ade80; --orange: #fbbf24; --red: #fb7185; --cyan: #7ab4fb; --violet: #b49efb;
+  --scene-1: #ffb35c; --scene-2: #ff5e7e; --scene-3: #fff1d6; --scene-4: #e9e4ff; --scene-strength: .55;
+  --backdrop: radial-gradient(ellipse 120% 80% at 50% 110%, #1b0f38, transparent 70%), linear-gradient(#05030a, #120a26);
+}
+:root[data-theme='ice'] {
+  --deep: #04121f; --bg: #061a2e; --inset: #0a2440; --panel: #0e2f4e; --panel-2: #143c60; --panel-3: #1b4a74; --line: #2a5f8c; --line-strong: #4c88b8;
+  --text: #f0f9ff; --text-soft: #cfe8f7; --muted: #a9cde3;
+  --accent: #7dd3fc; --accent-2: #a5b4fc; --on-accent: #04233a;
+  --green: #6ee7b7; --orange: #fcd34d; --red: #fda4af; --cyan: #7ce3f7; --violet: #cabdfd;
+  --scene-1: #ffffff; --scene-2: #e0f7ff; --scene-3: #bae6fd; --scene-4: #0ea5e9; --scene-strength: .8;
+  --backdrop: radial-gradient(ellipse 90% 45% at 50% -10%, rgba(224, 247, 255, .3), transparent 70%), linear-gradient(#174a75, #0f3659 40%, #0a2745);
+}
+:root[data-theme='aurora'] {
+  --deep: #02080d; --bg: #040d14; --inset: #071720; --panel: #0a1d28; --panel-2: #102a37; --panel-3: #173948; --line: #1e4757; --line-strong: #357085;
+  --text: #effff8; --text-soft: #bfe6d9; --muted: #8fbfb0;
+  --accent: #34f5c5; --accent-2: #f472b6; --on-accent: #012019;
+  --green: #4ade80; --orange: #facc15; --red: #fc8a9b; --cyan: #38bdf8; --violet: #b49efb;
+  --scene-1: #34f5c5; --scene-2: #22d3ee; --scene-3: #a78bfa; --scene-4: #f472b6; --scene-strength: .5;
+  --backdrop: radial-gradient(ellipse 100% 55% at 50% 0%, rgba(34, 211, 238, .12), transparent 70%), linear-gradient(#071a2b, #04101a 55%, #02080d);
+}
+:root[data-theme='sakura'] {
+  --deep: #0e060f; --bg: #170b18; --inset: #201022; --panel: #2a1529; --panel-2: #371d36; --panel-3: #462645; --line: #583256; --line-strong: #87527f;
+  --text: #fff3f8; --text-soft: #f3cfdf; --muted: #d3a8bd;
+  --accent: #ff9ec4; --accent-2: #ffd9a8; --on-accent: #2b0716;
+  --green: #8fe3b0; --orange: #ffd08a; --red: #ff8585; --cyan: #93cdfb; --violet: #d0b5ff;
+  --scene-1: #ffdbe8; --scene-2: #ffa9c9; --scene-3: #e0678f; --scene-4: #fff0dc; --scene-strength: .8;
+  --backdrop: radial-gradient(ellipse 90% 50% at 78% 12%, rgba(255, 158, 196, .16), transparent 70%), linear-gradient(#1b0d24, #2b1430 45%, #45203f 80%, #1d0c1d);
+}
+/* Themes that share a scene draw it in their own two colours. */
+:root:is([data-scene='nebula'], [data-scene='clearing'], [data-scene='daylight']), :root:is([data-theme='grey'], [data-theme='lavender'], [data-theme='gold']) {
+  --scene-1: var(--accent); --scene-2: var(--accent-2); --scene-3: #fff6ea; --scene-4: #e9ecff;
+}
+:root:is([data-theme='grey'], [data-theme='lavender'], [data-theme='gold']) { --scene-strength: .5; --backdrop: linear-gradient(#07070d, #0b0a14); }
+:root[data-scene='nebula'] { --scene-strength: .55; --backdrop: linear-gradient(#06070c, #090a10); }
+:root[data-scene='clearing'] { --scene-strength: .66; --backdrop: linear-gradient(#07080f, #090a10); }
+:root[data-scene='daylight'] { --backdrop: linear-gradient(#e6eefa, #f9fafc); }
+
+/* The scene shows around the content, so the bars and cards let a little of it through. */
+:root[data-scene] :is(.topbar, .rail) { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); }
+/* A soft dark edge keeps text readable where it sits straight on the scene. */
+:root[data-scene] .route-content { text-shadow: 0 1px 3px var(--bg), 0 0 14px var(--bg); }
+:root[data-scene] :is(.panel, .button, .always-dark, button) { text-shadow: none; }
+/* Headings and small text would get lost on snow, a bright sun or a cloud, so they sit on a piece of the page colour. */
+:root[data-scene] :is(.section-header > a, .section-header > h2, .lab-browser-head > h2, .lab-group > header > *, .site-footer > *, .level-progress) { padding: 5px 11px; border-radius: 9px; background: color-mix(in srgb, var(--bg) 84%, transparent); text-shadow: none; }
+
+/* Light themes */
+:root:is([data-theme='light'], [data-theme='white']) {
+  color-scheme: light;
+  --deep: #e4e8f2; --bg: #f6f7fb; --inset: #eff1f7; --panel: #ffffff; --panel-2: #f1f3f9; --panel-3: #e5e8f2; --line: #dde1ec; --line-strong: #a4acbf;
+  --text: #111827; --text-soft: #374151; --muted: #4b5365;
+  --green: #15803d; --orange: #a04408; --red: #b91c1c; --cyan: #0b647d; --violet: #6d28d9; --on-status: #ffffff;
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, black);
+}
+:root[data-theme='light'] { --accent: #4f46e5; --accent-2: #0369a1; --on-accent: #ffffff; }
+:root[data-theme='light'] .always-dark { --accent: #a5a0ff; --accent-2: #38bdf8; }
+:root[data-theme='white'] .always-dark { --accent: #7dd3fc; --accent-2: #f59e0b; }
+:root[data-theme='white'] { --accent: #01679b; --accent-2: #b45309; --on-accent: #ffffff; --bg: #ffffff; --inset: #f5f9fc; --panel-2: #f0f6fa; --panel-3: #e2edf4; --line: #d9e4ec; }
+:root:is([data-theme='light'], [data-theme='white']) .auth-panel { background: var(--panel); }

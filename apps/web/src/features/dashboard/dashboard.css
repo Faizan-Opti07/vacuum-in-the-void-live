@@ -1,0 +1,144 @@
+/* Home page */
+.streak { color: var(--orange); font-size: 14px; }
+.hero-mission {
+  min-height: 282px;
+  display: grid;
+  grid-template-columns: 1fr 500px;
+  background: linear-gradient(110deg,var(--panel-2),var(--panel));
+}
+.hero-copy { padding: 30px 34px 24px; }
+.hero-copy h2 { max-width: 520px; margin: 10px 0 9px; font-size: 30px; line-height: 1.12; }
+.hero-copy > p { max-width: 510px; color: var(--text-soft); margin: 0 0 21px; }
+.mission-meta { display: flex; gap: 23px; margin-top: 17px; color: var(--muted); font-size: 11px; }
+.mission-meta b { color: var(--text); font-size: 13px; }
+.mission-plan { display: block; width: 100%; height: 100%; background: linear-gradient(#1a3038 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, #1a3038 1px, transparent 1px) 0 0 / 20px 20px, #12242b; border-left: 1px solid var(--line); }
+.plan-zone rect { fill: rgba(140, 190, 205, .07); stroke: #56757f; stroke-dasharray: 5 4; }
+.plan-zone path { fill: none; stroke: #34505a; stroke-dasharray: 2 5; }
+.plan-cables { fill: none; stroke: #6d8791; stroke-width: 2; }
+.plan-route { fill: none; stroke: #f0837f; stroke-width: 3; stroke-dasharray: 9 9; animation: plan-flow 1.5s linear infinite; }
+@keyframes plan-flow { to { stroke-dashoffset: -18; } }
+.plan-boxes { fill: #1b343d; stroke: #cfdde1; stroke-width: 1.7; stroke-linejoin: round; }
+.plan-names text { fill: #eef4f5; font: 600 13px 'DM Sans', sans-serif; text-anchor: middle; }
+.plan-notes text { fill: #9db3ba; font: 400 11px 'Space Mono', monospace; text-anchor: middle; }
+.plan-notes text:first-child { text-anchor: start; }
+.plan-warning { fill: #f79a96; font: 700 12px 'DM Sans', sans-serif; text-anchor: middle; }
+.today-grid { display: grid; grid-template-columns: 1.4fr .78fr .78fr; gap: 14px; }
+.continue-card { display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 18px; }
+.continue-copy h3 { margin: 7px 0 3px; font-size: 17px; }
+.continue-copy > p { color: var(--muted); margin: 0 0 16px; font-size: 12px; }
+.metric-card { min-height: 168px; padding: 18px; position: relative; }
+.metric-card > p { color: var(--muted); margin: 0; font-weight: 600; }
+.metric-card > strong { display: block; font-size: 31px; margin: 7px 0 1px; }
+.metric-card > span { color: var(--muted); font-size: 11px; }
+.metric-card .positive { color: var(--green); display: flex; gap: 4px; align-items: center; }
+.dashboard-columns { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(310px,.65fr); gap: 18px; }
+.recommendations { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.recommendation { min-height: 205px; }
+.recommendation-copy { padding: 13px 15px; }
+.recommendation-copy h3 { margin: 0 0 3px; font-size: 15px; }
+.continue-card .lab-visual { aspect-ratio: auto; min-height: 130px; border: 0; border-radius: 10px; }
+.recommendation-copy p { margin: 0; color: var(--muted); font-size: 13px; }
+.activity-card { min-height: 210px; padding: 18px; position: relative; }
+.activity-card h3 { margin: 0; }
+.activity-card p { margin: 3px 0; color: var(--muted); font-size: 11px; }
+.journey-card { padding: 18px; }
+.journey-card > div { display: flex; justify-content: space-between; align-items: center; }
+.journey-card h3 { margin: 0; font-size: 15px; }
+.journey-card > div span { color: var(--muted); font: 11px 'Space Mono'; }
+.journey-card svg { width: 100%; margin-top: 6px; }
+.journey-track { fill: none; stroke: var(--line-strong); stroke-width: 8; stroke-linecap: round; }
+.journey-done { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
+.journey-card circle { fill: var(--panel); stroke: var(--line-strong); stroke-width: 4; }
+.journey-card circle.done { stroke: var(--accent); }
+.journey-card footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.journey-card .current { fill: var(--accent); stroke: var(--accent); }
+.journey-card text { font: 11px 'DM Sans'; fill: var(--muted); text-anchor: middle; }
+.journey-card .current-label { fill: var(--accent); }
+.journey-card footer { display: flex; gap: 18px; color: var(--muted); font-size: 11px; }
+.dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--line-strong); }
+.dot.done { background: var(--accent); }
+.leaderboard-card { padding: 8px 17px; }
+.learner { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.learner:last-child { border-bottom: 0; }
+.learner-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+.learner-0 { background: var(--violet-bg); color: var(--violet-ink); }
+.learner-1 { background: var(--green-bg); color: var(--green-ink); }
+.learner-2 { background: var(--orange-bg); color: var(--orange-ink); }
+.learner b { display: block; font-size: 12px; }
+.learner small { color: var(--muted); font-size: 11px; }
+.learner > strong { margin-left: auto; color: var(--accent); font: 11px 'Space Mono'; }
+
+@media (max-width: 1250px) {
+  .hero-mission { grid-template-columns: 1fr 440px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit { display: none; }
+  .plan-route { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .streak { font-size: 12px; white-space: nowrap; }
+  .hero-mission { grid-template-columns: 1fr; }
+  .hero-copy { padding: 25px 22px 20px; }
+  .hero-copy h2 { font-size: 25px; }
+  .hero-copy > p { font-size: 13px; }
+  .mission-plan { height: 220px; border: 0; border-top: 1px solid var(--line); }
+  .today-grid, .dashboard-columns, .academy-columns { grid-template-columns: 1fr; }
+  .continue-card { grid-template-columns: 100px 1fr; gap: 13px; padding: 14px; }
+    .recommendations, .career-paths { grid-template-columns: 1fr; }
+  .recommendation { min-height: 190px; }
+  .journey-card svg { max-height: 205px; }
+  .activity-card { min-height: 195px; }
+}
+.recommendation { text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.recommendation:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+.activity-card { min-height: 0; }
+.activity-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; height: 128px; margin-top: 14px; }
+.activity-bars > div { display: grid; grid-template-rows: 1fr 20px; align-items: end; text-align: center; min-height: 0; }
+.activity-column {
+  height: 100%;
+  min-height: 0;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+}
+.activity-bars i {
+  flex: none;
+  width: 100%;
+  max-width: 46px;
+  min-height: 4px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(var(--cyan), color-mix(in srgb, var(--cyan) 35%, transparent));
+  transform-origin: bottom;
+  animation: grow-up .6s cubic-bezier(.2,.7,.2,1) backwards;
+}
+.activity-bars b { height: 18px; margin-top: -18px; font: 700 11px 'Space Mono'; }
+.activity-bars span { color: var(--muted); font-size: 11px; }
+.activity-bars > div:last-child span { color: var(--text); font-weight: 700; }
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .hero-mission, .academy-hero { grid-template-columns: 1fr 1fr; }
+  .today-grid { grid-template-columns: 1fr 1fr; }
+  .continue-card { grid-column: 1 / -1; }
+  .dashboard-columns, .academy-columns { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .hero-mission { grid-template-columns: 1fr 400px; }
+}
+
+@media (max-width: 700px) {
+  .activity-bars { gap: 7px; }
+}
+.empty-note { margin: 0; padding: 16px 17px; color: var(--muted); font-size: 13px; line-height: 1.5; }

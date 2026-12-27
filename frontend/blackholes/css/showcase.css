@@ -1,0 +1,263 @@
+/* Layout for the black hole showcase page (not needed when reusing the components) */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #050508;
+  color: #f1f5f9;
+  font-family: 'Outfit', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ---------- Hero with the binary canvas ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hero-copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 32px 24px 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.hero-title {
+  margin: 8px 0 0;
+  font-size: clamp(30px, 6vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #ffffff, #f3f4f6 55%, color-mix(in srgb, var(--void-accent) 55%, #fde68a));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--void-accent);
+}
+
+.hero-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+/* The white theme paints the canvas light, so flip the overlay text */
+body[data-theme="white"] .hero-kicker,
+body[data-theme="white"] .hero-hint { color: #475569; }
+body[data-theme="white"] .hero-title { background: none; color: #0f172a; }
+
+/* ---------- Theme switcher ---------- */
+#theme-switcher-mount {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+}
+
+.theme-switcher {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.theme-dots {
+  display: flex;
+  gap: 7px;
+  padding: 8px 12px;
+  background: rgba(12, 12, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.theme-dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.theme-dot:hover { transform: scale(1.3); border-color: #fff; }
+.theme-dot.active { border-color: #fff; box-shadow: 0 0 10px currentColor, 0 0 0 2px rgba(255, 255, 255, 0.25); }
+
+.theme-name {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section + .section { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+.section-head { margin-bottom: 36px; }
+
+.section-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--void-accent);
+}
+
+.section h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+}
+
+.section p { margin: 0; max-width: 620px; color: #94a3b8; font-size: 15px; }
+
+.section code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.panel {
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(12, 12, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.panel-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* ---------- Brand lockup (login page) ---------- */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.brand-lockup .name {
+  display: block;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: #fff;
+  transition: color 0.2s;
+}
+
+.brand-lockup:hover .name { color: var(--void-accent); }
+
+.brand-lockup .tag {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.icon-large { display: inline-block; transform: scale(2.6); margin: 38px 48px; }
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--void-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--void-accent) 12%, transparent);
+  color: #fff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.ghost-btn:hover { background: color-mix(in srgb, var(--void-accent) 25%, transparent); box-shadow: 0 0 20px var(--accent-glow); }
+
+/* The ambient viewport is the in-app background. On this page it only shows in focus mode */
+.ambient-singularity-viewport:not(.focused) { display: none; }
+
+footer {
+  padding: 36px 24px 48px;
+  text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #6b7280;
+}

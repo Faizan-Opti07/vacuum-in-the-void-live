@@ -1,0 +1,67 @@
+/*
+ * Every colour name the site uses, with the values of the default theme, Clearing in the Sky.
+ * Other themes change these values in themes.css. Feature styles use the names, never raw hex values.
+ *
+ * .always-dark keeps space scenes and terminals dark inside a light theme.
+ */
+:root, .always-dark {
+  color-scheme: dark;
+  color: var(--text);
+
+  /* Surfaces, darkest first */
+  --deep: #06070b;
+  --bg: #090a10;
+  --inset: #0c0e16;
+  --panel: #11141d;
+  --panel-2: #181c29;
+  --panel-3: #1f2433;
+  --line: #262c3d;
+  --line-strong: #3b435a;
+
+  /* Text */
+  --text: #f4f5fb;
+  --text-soft: #b8bfcf;
+  --muted: #8d95aa;
+
+  /* Meaning */
+  --green: #54d68b;
+  --orange: #ff9a52;
+  --red: #ff6572;
+  --cyan: #5bd6e8;
+  --violet: #9578ff;
+  --on-status: #0d1218;
+}
+
+:root {
+  /* Brand */
+  --accent: #b8f455;
+  --accent-2: #9578ff;
+  --on-accent: #0f1509;
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, white);
+
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Soft backgrounds, borders and readable text for each meaning, worked out from the colours above. */
+:root, .always-dark {
+  --green-bg: color-mix(in srgb, var(--green) 15%, var(--panel));
+  --green-line: color-mix(in srgb, var(--green) 36%, var(--panel));
+  --green-ink: color-mix(in srgb, var(--green) 66%, var(--text));
+  --orange-bg: color-mix(in srgb, var(--orange) 15%, var(--panel));
+  --orange-line: color-mix(in srgb, var(--orange) 36%, var(--panel));
+  --orange-ink: color-mix(in srgb, var(--orange) 66%, var(--text));
+  --red-bg: color-mix(in srgb, var(--red) 15%, var(--panel));
+  --red-line: color-mix(in srgb, var(--red) 36%, var(--panel));
+  --red-ink: color-mix(in srgb, var(--red) 66%, var(--text));
+  --cyan-bg: color-mix(in srgb, var(--cyan) 15%, var(--panel));
+  --cyan-line: color-mix(in srgb, var(--cyan) 36%, var(--panel));
+  --cyan-ink: color-mix(in srgb, var(--cyan) 66%, var(--text));
+  --violet-bg: color-mix(in srgb, var(--violet) 15%, var(--panel));
+  --violet-line: color-mix(in srgb, var(--violet) 36%, var(--panel));
+  --violet-ink: color-mix(in srgb, var(--violet) 66%, var(--text));
+  --accent-bg: color-mix(in srgb, var(--accent) 15%, var(--panel));
+  --accent-line: color-mix(in srgb, var(--accent) 36%, var(--panel));
+  --accent-ink: color-mix(in srgb, var(--accent) 66%, var(--text));
+}

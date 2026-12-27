@@ -1,0 +1,33 @@
+/* REKo, the raccoon who walks along the bottom of the page, and his chat. */
+.reko { position: fixed; left: 0; bottom: 2px; z-index: 56; padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform 0s linear; -webkit-tap-highlight-color: transparent; }
+.reko:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.reko-turn { display: block; transition: scale .18s ease; }
+.reko-turn.left { scale: -1 1; }
+.reko-hello { position: absolute; left: 50%; bottom: 100%; margin-bottom: 4px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel-2); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; transform: translateX(max(-50%, -26px)); animation: rise-in .2s ease; }
+
+.reko-figure { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 .7px rgba(255, 255, 255, .5)); }
+
+.reko-chat { position: fixed; right: 20px; bottom: 62px; z-index: 57; display: flex; flex-direction: column; width: min(360px, calc(100vw - 24px)); height: min(480px, calc(100dvh - 150px)); overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); box-shadow: 0 26px 60px -14px rgba(0, 0, 0, .6); animation: rise-in .22s ease; }
+.reko-chat header { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.reko-chat header .reko-figure { width: 48px; flex: none; }
+.reko-chat header b { display: block; font-size: 16px; }
+.reko-chat header small { color: var(--text-soft); font-size: 13px; }
+.reko-chat header div { flex: 1; }
+.reko-log { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 14px; }
+.reko-log > div { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; animation: rise-in .22s ease; }
+.reko-log p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.reko-log .answer { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--panel-3); }
+.reko-log .you { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--accent); color: var(--on-accent); }
+.reko-log a { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; color: var(--accent-ink); font-weight: 700; text-underline-offset: 3px; }
+.reko-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.reko-chips button { min-height: 32px; padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 16px; background: transparent; color: var(--text-soft); font-size: 13px; cursor: pointer; }
+.reko-chips button:hover { border-color: var(--accent); color: var(--text); }
+.reko-chat form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.reko-chat input { flex: 1; min-width: 0; height: 42px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--inset); color: var(--text); font-size: 15px; }
+.reko-chat form button { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.reko-chat form button:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 700px) {
+  .reko { bottom: 66px; }
+  .reko-chat { right: 12px; bottom: 118px; height: min(440px, calc(100dvh - 200px)); }
+}

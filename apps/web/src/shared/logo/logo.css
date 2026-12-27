@@ -1,0 +1,11 @@
+/* The logo in the top bar, on the sign-in pages and on certificates. The splash has its own file, splash.css. */
+.brand-mark { display: block; flex: none; width: 52px; height: 52px; overflow: visible; }
+.brand-mark :is(.logo-fire, .logo-glow, .logo-letters) { transform-origin: 32px 32px; }
+.brand-mark .logo-fire { animation: spin 5s linear infinite; }
+.brand-mark .logo-glow { animation: logo-breathe 2.4s ease-in-out infinite alternate; }
+.brand-mark .logo-letters { transition: scale .25s cubic-bezier(.3, 1.8, .5, 1); }
+.brand:hover .logo-fire { animation-duration: 1.1s; }
+.brand:hover .logo-glow { animation-duration: .5s; }
+.brand:hover .logo-letters { scale: 1.1; }
+@keyframes logo-breathe { from { scale: .9; opacity: .65; } to { scale: 1.12; opacity: 1; } }
+@media (max-width: 700px) { .brand-mark { width: 44px; height: 44px; } }

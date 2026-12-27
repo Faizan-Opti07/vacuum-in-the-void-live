@@ -1,0 +1,21 @@
+# Redis, and if you want it Nginx. Needs Docker. From the main project folder:
+#   npm run redis                                                       starts Redis
+#   docker compose -f backend/docker-compose.yml --profile nginx up -d  Redis and Nginx (http://localhost:8080)
+#   docker compose -f backend/docker-compose.yml --profile nginx down   stops both
+# Both can only be reached from this computer.
+name: vitv
+services:
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save "" --appendonly no --maxmemory 64mb --maxmemory-policy volatile-lru
+    ports: ["127.0.0.1:6379:6379"]
+
+  # Real load balancer. First start the copies:  npm run cluster --prefix backend/server -- 3 --no-balancer
+  nginx:
+    image: nginx:stable-alpine
+    profiles: [nginx]
+    # Inside Docker, "this computer" has another name than 127.0.0.1.
+    command: sh -c "sed 's/127\.0\.0\.1:/host.docker.internal:/' /vitv.conf > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"
+    volumes: ["./server/deploy/nginx.conf:/vitv.conf:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8080:8080"]
