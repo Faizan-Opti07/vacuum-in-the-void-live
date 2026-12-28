@@ -7,11 +7,15 @@ const { createHmac } = require('node:crypto');
 
 const SECONDS = 4 * 60 * 60; // as long as a room can be open
 const list = (value) => (value || '').split(',').map((item) => item.trim()).filter(Boolean);
+// Without any STUN server a browser only knows its own local address, so calls work only inside one Wi-Fi.
+// These free public servers are used when STUN_URLS is not set. STUN_URLS=none turns them off.
+const PUBLIC_STUN = 'stun:stun.l.google.com:19302,stun:stun.cloudflare.com:3478';
 
 async function iceServers(userId, env = process.env, now = Date.now()) {
   const servers = [];
   let relay = false;
-  if (list(env.STUN_URLS).length) servers.push({ urls: list(env.STUN_URLS) });
+  const stun = env.STUN_URLS === 'none' ? [] : list(env.STUN_URLS ?? PUBLIC_STUN);
+  if (stun.length) servers.push({ urls: stun });
   if (list(env.TURN_URLS).length && env.TURN_SECRET) {
     const username = `${Math.floor(now / 1000) + SECONDS}:${userId}`;
     servers.push({ urls: list(env.TURN_URLS), username, credential: createHmac('sha1', env.TURN_SECRET).update(username).digest('base64') });

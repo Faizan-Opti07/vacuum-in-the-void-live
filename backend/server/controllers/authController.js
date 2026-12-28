@@ -5,10 +5,13 @@ const asyncHandler = require('../utils/asyncHandler');
 const bloom = require('../services/bloomFilter');
 const { signToken } = require('../utils/token');
 const { createCode } = require('../services/recoveryCode');
+const { emailProblem } = require('../services/emailCheck');
 
 exports.register = asyncHandler(async (req, res) => {
   const { username, email, password, timezone_offset } = req.body;
 
+  const problem = await emailProblem(email);
+  if (problem) throw httpError(400, problem);
   if (await userModel.findByEmail(email)) throw httpError(409, 'Email already registered');
   if (await userModel.findByUsername(username)) throw httpError(409, 'Username already taken');
 

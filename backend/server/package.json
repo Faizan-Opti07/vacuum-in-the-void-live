@@ -13,7 +13,8 @@
     "db:experts": "node db/sampleExperts.js",
     "cluster": "node scripts/cluster.js",
     "proof": "node scripts/proof.js",
-    "test": "node --test"
+    "test": "node --test",
+    "db:demo": "node db/demoUser.js"
   },
   "license": "ISC",
   "dependencies": {

@@ -248,8 +248,9 @@ test('the allowance fills up again with time', () => {
 });
 
 test('relay logins end by themselves and the secret stays on the server', async () => {
-  assert.deepEqual(await iceServers('me', {}), { iceServers: [], relayOnly: false });
-  const own = await iceServers('me', { TURN_URLS: 'turns:t.example:5349', TURN_SECRET: 'top secret' }, 1000000);
+  assert.deepEqual(await iceServers('me', { STUN_URLS: 'none' }), { iceServers: [], relayOnly: false });
+  assert.equal((await iceServers('me', {})).iceServers[0].urls[0], 'stun:stun.l.google.com:19302'); // public STUN by default
+  const own = await iceServers('me', { STUN_URLS: 'none', TURN_URLS: 'turns:t.example:5349', TURN_SECRET: 'top secret' }, 1000000);
   assert.equal(own.relayOnly, true);
   assert.equal(own.iceServers[0].username, '15400:me');
   assert.ok(!JSON.stringify(own).includes('top secret'));
@@ -261,7 +262,7 @@ test('relay logins end by themselves and the secret stays on the server', async 
     return Response.json({ iceServers: [{ urls: ['stun:s:3478', 'stun:s:53'] }, { urls: ['turn:t:3478?transport=udp', 'turn:t:53?transport=udp'], username: 'u', credential: 'c' }] }, { status: 201 });
   };
   try {
-    const cloud = await iceServers('me', { CLOUDFLARE_TURN_KEY_ID: 'key', CLOUDFLARE_TURN_TOKEN: 'token' });
+    const cloud = await iceServers('me', { STUN_URLS: 'none', CLOUDFLARE_TURN_KEY_ID: 'key', CLOUDFLARE_TURN_TOKEN: 'token' });
     assert.deepEqual(cloud.iceServers.flatMap((item) => item.urls), ['stun:s:3478', 'turn:t:3478?transport=udp']);
   } finally { globalThis.fetch = real; }
 });
