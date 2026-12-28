@@ -24,6 +24,8 @@ services:
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: 24h
+      - key: SAMPLE_EXPERTS   # adds the made-up experts at every start and plans their next sessions
+        value: "true"
       - key: LLM_BASE_URL
         value: https://openrouter.ai/api/v1
       - key: LLM_MODEL

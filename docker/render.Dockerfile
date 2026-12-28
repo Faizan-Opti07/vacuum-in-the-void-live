@@ -19,4 +19,4 @@ COPY --from=web /repo/apps/web/dist ./website
 RUN mkdir -p keys && chown node:node keys
 USER node
 # Render gives the port in PORT. The tables are created or updated at every start.
-CMD ["sh", "-c", "node db/init.js && exec node server.js"]
+CMD ["sh", "-c", "node db/init.js && if [ \"$SAMPLE_EXPERTS\" = true ]; then node db/sampleExperts.js || true; fi && exec node server.js"]

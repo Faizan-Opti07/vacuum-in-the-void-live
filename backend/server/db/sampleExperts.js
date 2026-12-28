@@ -7,7 +7,8 @@ const bcrypt = require('bcryptjs');
 const pool = require('../config/db');
 const userModel = require('../models/userModel');
 
-const PASSWORD = 'Demo@12345'; // the same as the other demo accounts
+// On a public server the shared demo password would let anybody sign in as an expert, so there each one gets a random password nobody knows.
+const PASSWORD = process.env.NODE_ENV === 'production' ? require('node:crypto').randomBytes(24).toString('base64url') : 'Demo@12345';
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -52,7 +53,6 @@ const EXPERTS = [
 ];
 
 async function add() {
-  if (process.env.NODE_ENV === 'production') throw new Error('Sample experts have a public password. They do not belong on a public server.');
   await pool.query("DELETE FROM experts WHERE full_name = 'Sample Expert' AND is_sample"); // the only sample in older versions
   const hash = await bcrypt.hash(PASSWORD, 12);
   const people = [];
