@@ -162,7 +162,7 @@ export function createLinux(lab: { slug: string; title: string }): Shell {
       case 'df': return [{ text: `Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G  7.9G   11G  42% /\n/dev/sda2       5.0G  ${diskCleaned ? '1.1G  3.9G  22%' : '4.9G  100M  98%'} /var\ntmpfs           1.9G     0  1.9G   0% /dev/shm${diskCleaned ? '' : '\n\n[!] /var is 98% full. nginx cannot write logs.'}` }]
       case 'ls': {
         const flags = args.filter(arg => arg.startsWith('-')).join('')
-        const target = resolvePath(cwd, args.find(arg => !arg.startsWith('-')))
+        const target = resolvePath(cwd, args.find(arg => !arg.startsWith('-')) ?? '.') // plain ls lists the current directory
         const node = fs[target]
         if (!node) return err(`ls: cannot access '${args.find(arg => !arg.startsWith('-')) ?? target}': No such file or directory`)
         if (node.type === 'file') return [{ text: target.split('/').pop() ?? target }]
