@@ -51,6 +51,8 @@ const sharedScreens: string[] = ['terminal', 'netpath', 'lan', 'target', 'firewa
 const INTRO = '@intro'
 
 const SESSION_SECONDS = 3600
+/** Related tutorials for the room. A search instead of one fixed video, so the link never goes dead. */
+const videoLink = (lab: Lab) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${lab.title} ${lab.category} cybersecurity tutorial`)}`
 const BOOT_TIME = 1700
 const bootLines = ['Creating an isolated machine', 'Connecting it to 10.10.24.0/24', 'Starting services', 'Blocking all outside traffic']
 
@@ -382,7 +384,7 @@ function LabRoom({ lab }: { lab: Lab }) {
           <section className="room-info panel"><h2>Room information</h2><div><span>Category</span><b>{lab.category}</b></div><div><span>Difficulty</span><b>{lab.difficulty}</b></div><div><span>Environment</span><b>{mate ? `Shared with ${mate.name}` : 'Private simulation'}</b></div></section>
           <section className="room-info panel"><h2>Objectives</h2><ul className="objective-list">{lab.objectives.map((objective, index) => <li key={objective} className={completed.has(index + 1) ? 'done' : ''}>{completed.has(index + 1) ? <Check size={13} /> : <i />}{objective}</li>)}</ul></section>
           {isOffensive(lab) && <section className="room-legal panel"><Scale size={18} aria-hidden="true" /><p>These techniques are for systems you own or have written permission to test. <Link to="/ethics">Read the rules</Link></p></section>}
-          <section className="room-files panel"><h2>Room files</h2><Link to={`/practice/${lab.slug}/guide`} target="vitv-guide"><BookOpen size={15} /><span>Lab guide<small>Try first, then look</small></span></Link><a href={notesFile(lab, tasks)} download={`${lab.slug}-notes.txt`}><Download size={15} /><span>{lab.slug}-notes.txt<small>Task sheet</small></span></a><button type="button" className="link-danger" disabled={team !== null} title={team ? 'Leave the team room first' : undefined} onClick={() => { if (window.confirm(`Reset ${lab.title}? This removes your progress and any XP from this room.`)) restartRoom(false) }}><RotateCcw size={14} />Reset progress</button></section>
+          <section className="room-files panel"><h2>Room files</h2><Link to={`/practice/${lab.slug}/guide`} target="vitv-guide"><BookOpen size={15} /><span>Lab guide<small>Try first, then look</small></span></Link><a href={videoLink(lab)} target="_blank" rel="noopener noreferrer"><MonitorPlay size={15} /><span>Watch a video<small>Related tutorials on YouTube</small></span></a><a href={notesFile(lab, tasks)} download={`${lab.slug}-notes.txt`}><Download size={15} /><span>{lab.slug}-notes.txt<small>Task sheet</small></span></a><button type="button" className="link-danger" disabled={team !== null} title={team ? 'Leave the team room first' : undefined} onClick={() => { if (window.confirm(`Reset ${lab.title}? This removes your progress and any XP from this room.`)) restartRoom(false) }}><RotateCcw size={14} />Reset progress</button></section>
         </aside>
       </div>
 
